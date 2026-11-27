@@ -77,6 +77,39 @@ proxy s HTTPS. Pro důvěryhodnou proxy, která přepisuje hlavičku
 `X-Forwarded-Proto`, nastavte její IP v `ENERGY_REVERSE_PROXY_ADDRESS`.
 Výchozí port lze změnit pomocí `ENERGY_SITE_PORT`.
 
+Pokud MariaDB běží v samostatném Docker kontejneru na Synology bez
+publikovaného portu, nastavte `DB_HOST` na jeho název a `ENERGY_DB_NETWORK`
+na název jeho existující Docker sítě. Přidejte při každém příkazu Compose
+také `-f compose.synology.yaml`, například:
+
+```sh
+docker compose --env-file .env.server -f compose.server.yaml -f compose.synology.yaml config --quiet
+docker compose --env-file .env.server -f compose.server.yaml -f compose.synology.yaml up -d --build
+```
+
+Síť musí na Synology existovat. Databázi a samostatného uživatele Energy je
+nutné založit v MariaDB před instalací Drupalu; nedávejte do `.env.server`
+přihlašovací údaje jiné aplikace ani ho neukládejte do Gitu.
+Například pro kontejner `www-restyl-database-1` se připojte na Synology k
+MariaDB jako správce (heslo zadávejte až na výzvu):
+
+```sh
+docker exec -it -e MYSQL_HISTFILE=/dev/null www-restyl-database-1 mariadb -u root -p
+```
+
+V MariaDB zadejte následující příkazy. Místo zástupného textu použijte
+vlastní silné náhodné heslo složené z písmen a číslic; neposílejte ho do chatu.
+
+```sql
+CREATE DATABASE restylenergy CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+CREATE USER 'restylenergy'@'%' IDENTIFIED BY 'ZVOLENE_SILNE_HESLO';
+GRANT ALL PRIVILEGES ON restylenergy.* TO 'restylenergy'@'%';
+```
+
+Poté ukončete klienta příkazem `exit` a stejné heslo vyplňte do `DB_PASSWORD`
+v `.env.server` na Synology. Pokud databáze nebo uživatel již existují,
+nejprve ověřte jejich účel a oprávnění; uvedené příkazy je nepřepisují.
+
 Image obsahuje aplikaci, importní skripty a veřejný snapshot; neobsahuje
 databázi ani redakčně nahrané soubory. Pro novou **prázdnou** databázi
 nejprve nainstalujte Drupal:
@@ -89,7 +122,8 @@ docker compose --env-file .env.server -f compose.server.yaml exec drupal \
 Uložte si administrátorské heslo z výstupu instalace. Poté proveďte
 konfigurační a importní kroky uvedené níže (u příkazů použijte
 `docker compose --env-file .env.server -f compose.server.yaml` místo
-`docker compose`). Instalaci nespouštějte nad existující databází. Pro přesný
+`docker compose` a na Synology s Docker sítí přidejte i
+`-f compose.synology.yaml`). Instalaci nespouštějte nad existující databází. Pro přesný
 přenos stávajícího webu místo nového importu přeneste zálohu databáze a oba volumes
 `drupal_files` a `drupal_private`; privátní volume obsahuje také hash salt.
 Databázi a oba volumes pravidelně zálohujte společně.

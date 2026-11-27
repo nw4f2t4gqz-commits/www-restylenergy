@@ -1,0 +1,10 @@
+services:
+  drupal:
+    networks:
+      - default
+      - restyl_backend
+
+networks:
+  restyl_backend:
+    external: true
+    name: ${ENERGY_DB_NETWORK:?Set ENERGY_DB_NETWORK in .env.server}
