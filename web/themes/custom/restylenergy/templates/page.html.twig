@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html{{ html_attributes }}>
+  <head>
+    <head-placeholder token="{{ placeholder_token }}">
+    <title>{{ head_title|safe_join(' | ') }}</title>
+    <css-placeholder token="{{ placeholder_token }}">
+    <js-placeholder token="{{ placeholder_token }}">
+  </head>
+  <body{{ attributes }}>
+    {{ page_top }}
+    <div class="site-shell">
+      <header class="site-header">
+        <div class="contact-strip">
+          <div class="site-container contact-strip__inner">
+            <a href="mailto:poptavky@restyl.cz"><span aria-hidden="true">✉</span> poptavky@restyl.cz</a>
+            <a href="tel:+420605789775"><span aria-hidden="true">☎</span> +420 605 789 775</a>
+            <a class="social-link" href="https://www.facebook.com/restylenergy" aria-label="Facebook Restyl Energy">f</a>
+          </div>
+        </div>
+        <div class="main-header">
+          <div class="site-container main-header__inner">
+            <a class="brand" href="/" aria-label="Restyl Energy – úvodní stránka">
+              <img src="/sites/default/files/energy-import/216527dde5d9c4bff47f.svg" alt="Restyl Energy">
+            </a>
+            <nav class="main-navigation" aria-label="{{ 'Hlavní navigace'|t }}">
+              <details class="offers-menu">
+                <summary>{{ 'Nabízíme'|t }}</summary>
+                <div class="offers-menu__items">
+                  <a href="/studie/">{{ 'Projektová studie'|t }}</a>
+                  <a href="/fotovoltaika/">{{ 'Fotovoltaika'|t }}</a>
+                  <a href="/tepelne-cerpadlo/">{{ 'Tepelná čerpadla'|t }}</a>
+                  <a href="/rekuperace/">{{ 'Rekuperace'|t }}</a>
+                  <a href="/chytra-domacnost/">{{ 'Smart home'|t }}</a>
+                </div>
+              </details>
+              <a href="/o-nas/">{{ 'O nás'|t }}</a>
+              <a href="/blog/">{{ 'Články'|t }}</a>
+              <a href="/kontakt/">{{ 'Kontakt'|t }}</a>
+            </nav>
+            <details class="mobile-navigation">
+              <summary aria-label="{{ 'Otevřít navigaci'|t }}"><span>{{ 'Menu'|t }}</span><i></i></summary>
+              <nav aria-label="{{ 'Mobilní navigace'|t }}">
+                <a href="/studie/">{{ 'Projektová studie'|t }}</a>
+                <a href="/fotovoltaika/">{{ 'Fotovoltaika'|t }}</a>
+                <a href="/tepelne-cerpadlo/">{{ 'Tepelná čerpadla'|t }}</a>
+                <a href="/rekuperace/">{{ 'Rekuperace'|t }}</a>
+                <a href="/chytra-domacnost/">{{ 'Smart home'|t }}</a>
+                <a href="/o-nas/">{{ 'O nás'|t }}</a>
+                <a href="/blog/">{{ 'Články'|t }}</a>
+                <a href="/kontakt/">{{ 'Kontakt'|t }}</a>
+              </nav>
+            </details>
+          </div>
+        </div>
+      </header>
+      <main id="main-content" class="site-main" tabindex="-1">
+        {{ page.content }}
+      </main>
+      <footer class="site-footer">
+        <div class="site-footer__logo">
+          <img src="/sites/default/files/energy-import/216527dde5d9c4bff47f.svg" alt="Restyl Energy">
+        </div>
+        <div class="site-container site-footer__grid">
+          <section>
+            <h2>RESTYL ENERGY s.r.o.</h2>
+            <p><img src="/sites/default/files/energy-import/206c34e613bc8084f325.svg" alt=""> <a href="mailto:poptavky@restyl.cz">poptavky@restyl.cz</a></p>
+            <p><img src="/sites/default/files/energy-import/97768d20374e91ffdec4.svg" alt=""> <a href="tel:+420605789775">+420 605 789 775</a></p>
+          </section>
+          <section>
+            <p>Hodkovická 669,<br>463 12<br>Liberec 23<br>IČO: <a href="https://or.justice.cz/ias/ui/rejstrik-firma.vysledky?subjektId=19930&amp;typ=PLATNY">25017217</a><br>DIČ: CZ25017217</p>
+          </section>
+          <section>
+            <p><a href="https://media.smtx.cz/file/media-b8a28-eu/s/7cce70eb6921/2024/03/certifikat-cfa-2023.webp?v=b8d06465">{{ 'Certifikát ČFA'|t }}</a><br>
+            <a href="https://www.cefas.cz/informace-cfa/pravidla-cfa-pri-objednani-fvs-s-elektrickou-akumulaci.html">{{ 'Kodex CEFAS'|t }}</a><br>
+            <a href="/zasady-zpracovani-osobnich-udaju/">GDPR</a><br>
+            <a href="/podminky/">COOKIES</a></p>
+          </section>
+          <section>
+            <p><a href="https://www.restyl.cz/">RESTYL</a><br>
+            <a href="https://www.restylplan.cz/">RESTYL PLAN</a><br>
+            <a href="https://elcenter.cz/">ELCENTER</a></p>
+          </section>
+        </div>
+        <div class="site-footer__bottom">
+          <div class="site-container">© {{ 'now'|date('Y') }} <a href="https://www.semtix.cz/tvorba-webu/">tvorba webu</a> <a href="https://www.semtix.cz/">SEMTIX.cz</a></div>
+        </div>
+      </footer>
+    </div>
+    {{ page_bottom }}
+    <js-bottom-placeholder token="{{ placeholder_token }}">
+  </body>
+</html>

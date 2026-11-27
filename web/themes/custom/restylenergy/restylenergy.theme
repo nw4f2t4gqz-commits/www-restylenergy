@@ -1,0 +1,40 @@
+<?php
+
+/**
+ * Implements hook_preprocess_html().
+ */
+function restylenergy_preprocess_html(array &$variables): void {
+  if (\Drupal::service('path.matcher')->isFrontPage()) {
+    $variables['attributes']['class'] ??= [];
+    $variables['attributes']['class'][] = 'path-frontpage';
+    $variables['attributes']['class'] = array_values(array_unique($variables['attributes']['class']));
+  }
+}
+
+/**
+ * Implements hook_preprocess_node().
+ */
+function restylenergy_preprocess_node(array &$variables): void {
+  $node = $variables['node'];
+  $body = $node->hasField('body') ? (string) $node->get('body')->value : '';
+  $variables['has_source_h1'] = preg_match('/<h1(?:\s|>)/i', $body) === 1;
+  $alias = \Drupal::service('path_alias.manager')->getAliasByPath('/node/' . $node->id(), $node->language()->getId());
+  if (rtrim($alias, '/') === '/o-nas') {
+    $variables['attributes']['class'][] = 'energy-node--about';
+  }
+  if (rtrim($alias, '/') === '/blog') {
+    $variables['attributes']['class'][] = 'energy-node--blog';
+  }
+  $services = [
+    '/studie' => 'study',
+    '/fotovoltaika' => 'solar',
+    '/tepelne-cerpadlo' => 'heat',
+    '/rekuperace' => 'ventilation',
+    '/chytra-domacnost' => 'smart-home',
+  ];
+  $service = $services[rtrim($alias, '/')] ?? NULL;
+  if ($service !== NULL) {
+    $variables['attributes']['class'][] = 'energy-node--service';
+    $variables['attributes']['class'][] = 'energy-node--service-' . $service;
+  }
+}

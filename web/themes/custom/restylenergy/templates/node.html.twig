@@ -1,0 +1,6 @@
+<article{{ attributes.addClass('energy-node', 'energy-node--' ~ node.bundle) }}>
+  {% if not has_source_h1 %}
+    <h1 class="energy-node__title">{{ label }}</h1>
+  {% endif %}
+  <div class="energy-node__body">{{ energy_article_list is defined ? energy_article_list : content.body }}{{ contact_form }}</div>
+</article>

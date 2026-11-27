@@ -1,0 +1,12 @@
+global:
+  css:
+    theme:
+      css/style.css: {}
+      css/services.css: {}
+      css/blog.css: {}
+      css/contact.css: {}
+  js:
+    js/study-gallery.js: {}
+  dependencies:
+    - core/drupal
+    - core/once

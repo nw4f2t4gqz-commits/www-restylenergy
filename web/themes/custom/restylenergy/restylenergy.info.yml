@@ -1,0 +1,9 @@
+name: Restyl Energy
+type: theme
+description: Custom responsive theme for the Restyl Energy website.
+base theme: false
+core_version_requirement: ^11
+libraries:
+  - restylenergy/global
+regions:
+  content: Content

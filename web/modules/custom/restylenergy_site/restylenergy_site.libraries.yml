@@ -1,0 +1,4 @@
+contact:
+  css:
+    component:
+      css/contact-form.css: {}

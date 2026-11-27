@@ -1,0 +1,9 @@
+.env
+.git
+.DS_Store
+backups/
+data/
+vendor/
+web/core/
+web/modules/contrib/
+web/themes/contrib/

@@ -1,0 +1,76 @@
+.energy-inquiry-form {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 52rem;
+}
+
+.energy-inquiry-form .form-item {
+  margin: 0;
+}
+
+.energy-inquiry-form .form-item label {
+  display: block;
+  font-weight: 650;
+  margin-bottom: 0.45rem;
+}
+
+.energy-inquiry-form input,
+.energy-inquiry-form select,
+.energy-inquiry-form textarea {
+  border: 1px solid #c9c8c6;
+  border-radius: 0.2rem;
+  font: inherit;
+  padding: 0.85rem 1rem;
+  width: 100%;
+}
+
+.energy-inquiry-form textarea {
+  min-height: 10rem;
+  resize: vertical;
+}
+
+.energy-inquiry-form .form-type-checkbox {
+  align-items: flex-start;
+  display: flex;
+  gap: 0.65rem;
+}
+
+.energy-inquiry-form .form-type-checkbox input {
+  margin-top: 0.35rem;
+  width: auto;
+}
+
+.energy-inquiry-form .form-type-checkbox label {
+  font-weight: 400;
+  margin: 0;
+}
+
+.energy-inquiry-form .form-actions {
+  margin: 0;
+}
+
+.energy-inquiry-form .form-submit {
+  background: #e85a24;
+  border: 0;
+  border-radius: 0.2rem;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  padding: 0.9rem 1.4rem;
+  width: auto;
+}
+
+.energy-inquiry-form .form-submit:hover,
+.energy-inquiry-form .form-submit:focus-visible {
+  background: #c94716;
+}
+
+.energy-inquiry-form .form-item-website {
+  height: 1px;
+  left: -10000px;
+  overflow: hidden;
+  position: absolute;
+  top: auto;
+  width: 1px;
+}

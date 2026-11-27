@@ -1,0 +1,11 @@
+name: Restyl Energy site
+type: module
+description: Site-specific contact form and page behavior for Restyl Energy.
+package: Custom
+core_version_requirement: ^11
+dependencies:
+  - drupal:ckeditor5
+  - drupal:editor
+  - drupal:filter
+  - drupal:node
+  - drupal:taxonomy

@@ -1,0 +1,26 @@
+{% if articles %}
+  <div class="energy-articles">
+    {% for article in articles %}
+      <article class="energy-article">
+        {% if article.image %}
+          <a class="energy-article__image" href="{{ article.url }}"><img src="{{ article.image.url }}" alt="{{ article.image.alt }}" loading="lazy"></a>
+        {% endif %}
+        <div class="energy-article__content">
+          <h2><a href="{{ article.url }}">{{ article.title }}</a></h2>
+          {% if article.categories %}
+            <ul class="energy-article__categories">
+              {% for category in article.categories %}
+                <li><a href="{{ category.url }}">{{ category.name }}</a></li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+          <p class="energy-article__summary">{{ article.summary }}</p>
+          <a class="energy-article__more" href="{{ article.url }}">{{ 'Číst dále'|t }}</a>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+  {{ pager }}
+{% else %}
+  <p>{{ 'Zatím zde nejsou žádné články.'|t }}</p>
+{% endif %}

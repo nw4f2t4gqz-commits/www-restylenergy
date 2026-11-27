@@ -1,0 +1,91 @@
+.energy-inquiry-form {
+  display: grid;
+  gap: 15px 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 52rem;
+}
+
+.energy-inquiry-form .form-item {
+  margin: 0;
+  min-width: 0;
+}
+
+.energy-inquiry-form .form-item label {
+  display: block;
+  font: 400 16px/19px "Open Sans", sans-serif;
+  margin-bottom: 5px;
+}
+
+.energy-inquiry-form input:not([type="checkbox"]):not([type="hidden"]):not([type="submit"]),
+.energy-inquiry-form select,
+.energy-inquiry-form textarea {
+  background: #fff;
+  border: 1px solid rgb(0 0 0 / 25%);
+  border-radius: 0;
+  color: #333;
+  font: 16px/20px "Open Sans", sans-serif;
+  min-width: 0;
+  padding: 10px 12px;
+  width: 100%;
+}
+
+.energy-inquiry-form textarea {
+  min-height: 97px;
+  resize: vertical;
+}
+
+.energy-inquiry-form .form-item-interest,
+.energy-inquiry-form .form-item-message,
+.energy-inquiry-form .form-type-checkbox {
+  grid-column: 1 / -1;
+}
+
+.energy-inquiry-form .form-type-checkbox {
+  align-items: flex-start;
+  display: flex;
+  gap: 5px;
+}
+
+.energy-inquiry-form .form-type-checkbox input {
+  height: 16px;
+  margin: 2px 0 0;
+  width: 16px;
+}
+
+.energy-inquiry-form .form-type-checkbox label {
+  line-height: 21px;
+  margin: 0;
+}
+
+.energy-inquiry-form .form-submit {
+  background: transparent;
+  border: 2px solid #6dadca;
+  border-radius: 0;
+  color: #333;
+  cursor: pointer;
+  font: 500 17px/20px "Open Sans", sans-serif;
+  grid-column: 2;
+  justify-self: end;
+  padding: 9px 14px;
+}
+
+.energy-inquiry-form .form-submit:hover,
+.energy-inquiry-form .form-submit:focus-visible {
+  background: #6dadca;
+  color: #fff;
+}
+
+.energy-inquiry-form .form-item-website {
+  height: 1px;
+  left: -10000px;
+  overflow: hidden;
+  position: absolute;
+  top: auto;
+  width: 1px;
+}
+
+@media (max-width: 767.99px) {
+  .energy-inquiry-form {
+    gap: 15px;
+  }
+}

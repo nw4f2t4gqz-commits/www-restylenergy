@@ -1,0 +1,110 @@
+name: restylenergy-local
+
+services:
+  drupal:
+    build:
+      context: .
+    image: restylenergy/drupal:local
+    restart: unless-stopped
+    depends_on:
+      database:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+    environment:
+      DB_HOST: database
+      DB_PORT: "3306"
+      DB_NAME: ${MARIADB_DATABASE:-restylenergy}
+      DB_USER: ${MARIADB_USER:-restylenergy}
+      DB_PASSWORD: ${MARIADB_PASSWORD:-restylenergy_local_dev_only}
+      MAIL_HOST: mailpit
+      MAIL_PORT: "1025"
+      ENERGY_MAIL_FROM: ${ENERGY_MAIL_FROM:-}
+      ENERGY_CONTACT_RECIPIENT: ${ENERGY_CONTACT_RECIPIENT:-poptavky@restyl.cz}
+      ENERGY_REVERSE_PROXY_ADDRESS: ${ENERGY_REVERSE_PROXY_ADDRESS:-}
+    ports:
+      - "${SITE_BIND:-127.0.0.1}:${SITE_PORT:-8082}:80"
+    volumes:
+      - drupal_files:/var/www/html/web/sites/default/files
+      - drupal_private:/var/www/private
+      - type: bind
+        source: ./content
+        target: /var/www/html/content
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./scripts
+        target: /var/www/html/scripts
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./web/modules/custom/restylenergy_site
+        target: /var/www/html/web/modules/custom/restylenergy_site
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./web/themes/custom/restylenergy
+        target: /var/www/html/web/themes/custom/restylenergy
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./docker/settings.php
+        target: /var/www/html/web/sites/default/settings.php
+        read_only: true
+        bind:
+          create_host_path: false
+    networks:
+      - frontend
+      - backend
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(@fsockopen('127.0.0.1', 80) ? 0 : 1);"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  database:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: ${MARIADB_DATABASE:-restylenergy}
+      MARIADB_USER: ${MARIADB_USER:-restylenergy}
+      MARIADB_PASSWORD: ${MARIADB_PASSWORD:-restylenergy_local_dev_only}
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD:-restylenergy_root_local_dev_only}
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  mailpit:
+    image: axllent/mailpit:v1.27
+    restart: unless-stopped
+    environment:
+      MP_MAX_MESSAGES: "500"
+      MP_DATABASE: /data/mailpit.db
+    ports:
+      - "${MAILPIT_BIND:-127.0.0.1}:${MAILPIT_UI_PORT:-8027}:8025"
+    volumes:
+      - mailpit_data:/data
+    networks:
+      - backend
+
+volumes:
+  drupal_files:
+  drupal_private:
+  mariadb_data:
+  mailpit_data:
+
+networks:
+  frontend:
+  backend:

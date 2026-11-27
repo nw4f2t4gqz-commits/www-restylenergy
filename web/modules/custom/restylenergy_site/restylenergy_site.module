@@ -1,0 +1,192 @@
+<?php
+
+use Drupal\node\NodeInterface;
+use Drupal\restylenergy_site\Form\InquiryForm;
+use Drupal\Core\Cache\CacheableMetadata;
+use Drupal\Component\Utility\Html;
+use Drupal\Component\Utility\Unicode;
+
+/**
+ * Implements hook_theme().
+ */
+function restylenergy_site_theme(): array {
+  return [
+    'restylenergy_articles' => [
+      'variables' => ['articles' => [], 'pager' => NULL],
+      'template' => 'restylenergy-articles',
+    ],
+    'restylenergy_category' => [
+      'variables' => ['title' => '', 'articles' => []],
+      'template' => 'restylenergy-category',
+    ],
+  ];
+}
+
+/**
+ * Builds an access-checked, cache-aware list of published articles.
+ */
+function restylenergy_site_article_list(?int $category_id = NULL): array {
+  $storage = \Drupal::entityTypeManager()->getStorage('node');
+  $query = $storage->getQuery()
+    ->accessCheck(TRUE)
+    ->condition('type', 'article')
+    ->condition('status', 1)
+    ->sort('created', 'DESC')
+    ->sort('nid', 'DESC')
+    ->pager(12, 0);
+  if ($category_id !== NULL) {
+    $query->condition('field_categories.target_id', $category_id);
+  }
+  $nodes = $storage->loadMultiple($query->execute());
+  $cache = (new CacheableMetadata())
+    ->setCacheTags(['node_list', 'taxonomy_term_list', 'path_alias_list'])
+    ->setCacheContexts(['user.permissions', 'user.node_grants:view', 'url.query_args:page', 'languages:language_content', 'languages:language_url', 'url.site']);
+
+  $archive_ids = $storage->getQuery()
+    ->accessCheck(TRUE)
+    ->condition('type', 'archive')
+    ->condition('status', 1)
+    ->exists('field_categories')
+    ->execute();
+  $category_urls = [];
+  foreach ($storage->loadMultiple($archive_ids) as $archive) {
+    foreach ($archive->get('field_categories')->referencedEntities() as $term) {
+      $category_urls[$term->id()] = $archive->toUrl();
+    }
+    $cache->addCacheableDependency($archive);
+  }
+
+  $articles = [];
+  foreach ($nodes as $node) {
+    $cache->addCacheableDependency($node);
+    $categories = [];
+    foreach ($node->get('field_categories')->referencedEntities() as $term) {
+      $cache->addCacheableDependency($term);
+      $categories[] = [
+        'name' => $term->label(),
+        'url' => ($category_urls[$term->id()] ?? $term->toUrl())->toString(),
+      ];
+    }
+
+    $image = NULL;
+    if (!$node->get('field_article_image')->isEmpty()) {
+      $item = $node->get('field_article_image')->first();
+      $file = $item->entity;
+      if ($file) {
+        $cache->addCacheableDependency($file);
+        $image = [
+          'url' => \Drupal::service('file_url_generator')->generateString($file->getFileUri()),
+          'alt' => $item->alt,
+        ];
+      }
+    }
+    $body = $node->get('body');
+    $text = trim(Html::decodeEntities(strip_tags((string) ($body->summary ?: $body->value))));
+    $text = preg_replace('/\s+/u', ' ', $text);
+    $articles[] = [
+      'title' => $node->label(),
+      'url' => $node->toUrl()->toString(),
+      'image' => $image,
+      'categories' => $categories,
+      'summary' => Unicode::truncate($text, 180, TRUE, TRUE),
+    ];
+  }
+
+  $build = [
+    '#theme' => 'restylenergy_articles',
+    '#articles' => $articles,
+    '#pager' => ['#type' => 'pager'],
+  ];
+  $cache->applyTo($build);
+  return $build;
+}
+
+/**
+ * Implements hook_preprocess_node().
+ */
+function restylenergy_site_preprocess_node(array &$variables): void {
+  $node = $variables['node'];
+  if (!$node instanceof NodeInterface || $variables['view_mode'] !== 'full') {
+    return;
+  }
+  $alias = rtrim(\Drupal::service('path_alias.manager')->getAliasByPath('/node/' . $node->id()), '/');
+  if ($alias === '/kontakt') {
+    $variables['contact_form'] = \Drupal::formBuilder()->getForm(InquiryForm::class);
+    $variables['attributes']['class'][] = 'energy-node--contact';
+    return;
+  }
+  if ($node->bundle() !== 'archive') {
+    return;
+  }
+  if ($alias !== '/blog' && !str_starts_with($alias, '/category/')) {
+    return;
+  }
+  if ($alias !== '/blog' && $alias !== '/category/vse' && $node->get('field_categories')->isEmpty()) {
+    \Drupal::logger('restylenergy_site')->error('Article archive @id has no category.', ['@id' => $node->id()]);
+    return;
+  }
+  $category_id = $alias === '/blog' || $alias === '/category/vse' ? NULL : (int) $node->get('field_categories')->target_id;
+  $variables['energy_article_list'] = restylenergy_site_article_list($category_id);
+  $variables['attributes']['class'][] = 'energy-node--blog';
+  $variables['has_source_h1'] = FALSE;
+}
+
+/**
+ * Implements hook_preprocess_page().
+ */
+function restylenergy_site_preprocess_page(array &$variables): void {
+  if (\Drupal::routeMatch()->getRouteName() === 'entity.taxonomy_term.canonical') {
+    $term = \Drupal::routeMatch()->getParameter('taxonomy_term');
+    if ($term instanceof \Drupal\taxonomy\TermInterface && $term->bundle() === 'energy_categories') {
+      $variables['page']['content'] = [
+        '#theme' => 'restylenergy_category',
+        '#title' => $term->label(),
+        '#articles' => restylenergy_site_article_list((int) $term->id()),
+        '#cache' => [
+          'tags' => $term->getCacheTags(),
+          'contexts' => ['route'],
+        ],
+      ];
+    }
+    return;
+  }
+}
+
+/**
+ * Implements hook_filter_secure_image_alter().
+ */
+function restylenergy_site_filter_secure_image_alter(\DOMElement $image): void {
+  if ($image->getAttribute('data-entity-type') !== 'file') {
+    return;
+  }
+
+  $file = \Drupal::service('entity.repository')->loadEntityByUuid('file', $image->getAttribute('data-entity-uuid'));
+  if (!$file instanceof \Drupal\file\FileInterface || !preg_match('#\Apublic://energy-import/([a-f0-9]{20})\.svg\z#', $file->getFileUri(), $matches)) {
+    return;
+  }
+
+  $path = \Drupal::service('file_system')->realpath($file->getFileUri());
+  if (!is_string($path) || !is_file($path)) {
+    return;
+  }
+  $hash = hash_file('sha256', $path);
+  if (!is_string($hash) || !str_starts_with($hash, $matches[1])) {
+    return;
+  }
+
+  $image->setAttribute('src', \Drupal::service('file_url_generator')->generateString($file->getFileUri()));
+  $image->setAttribute('alt', '');
+  $image->removeAttribute('title');
+  $image->removeAttribute('width');
+  $image->removeAttribute('height');
+  $classes = array_values(array_filter(
+    preg_split('/\s+/', trim($image->getAttribute('class'))),
+    static fn(string $class): bool => $class !== '' && $class !== 'filter-image-invalid',
+  ));
+  if ($classes) {
+    $image->setAttribute('class', implode(' ', $classes));
+  }
+  else {
+    $image->removeAttribute('class');
+  }
+}

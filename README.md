@@ -56,6 +56,14 @@ Veřejný web se inventarizuje podle sitemap, interních odkazů a dodaných pod
 Vlastní Drupal kód patří do `web/modules/custom/restylenergy_site` a
 `web/themes/custom/restylenergy`. Produkční image musí obsahovat vlastní téma a
 modul; image projektu `/Volumes/web/www-restyl` se pro Energy nepoužívá.
+Téma obsahuje lokální podmnožiny písem Open Sans, Outfit a Source Sans Pro; příslušné licence
+OFL jsou uložené ve složce `web/themes/custom/restylenergy/fonts`.
+
+Fotografie týmu na stránce Kontakt mají lokálně připravené průhledné výřezy
+v `web/themes/custom/restylenergy/images/team`. Téma je zobrazuje místo šesti
+konkrétních původních fotografií, aniž by měnilo redakční obsah. Při výměně
+fotografie v Drupalu se nový obrázek zobrazí bez této úpravy; případný nový
+výřez a odpovídající pravidlo v `css/contact.css` je třeba připravit zvlášť.
 
 Lokální snapshot lze ověřit bez síťového přístupu:
 
@@ -70,6 +78,10 @@ python3 scripts/import_public_content.py --fetch --force
 python3 scripts/import_public_content.py --check
 ```
 
+Importer ukládá stránky, vložená média, obrázky na pozadí z BeTheme CSS i
+odloženě načítané obrázky galerií do lokálního snapshotu. Drupal při importu
+spravuje tato média jako lokální soubory.
+
 Po první instalaci Drupalu nastavte češtinu, vlastní typy obsahu, bezpečný HTML
 formát, modul, téma a naimportujte obsah:
 
@@ -81,6 +93,7 @@ docker compose exec drupal vendor/bin/drush theme:enable restylenergy -y
 docker compose exec drupal vendor/bin/drush config:set system.theme default restylenergy -y
 docker compose exec -T drupal vendor/bin/drush php:script /var/www/html/scripts/configure_drupal.php
 docker compose exec -T drupal vendor/bin/drush php:script /var/www/html/scripts/import_into_drupal.php
+docker compose exec -T drupal vendor/bin/drush php:script /var/www/html/scripts/migrate_article_teasers.php
 docker compose exec -T drupal vendor/bin/drush php:script /var/www/html/scripts/test_drupal_format.php
 docker compose exec drupal vendor/bin/drush cr
 ```
@@ -90,4 +103,24 @@ nepřepisuje ručně změněné stránky; případný konflikt oznámí. Po impo
 dostupný na `http://127.0.0.1:8082/` a zachycené e-maily jsou v Mailpitu na
 `http://127.0.0.1:8027/`. Kontejner zpřístupňuje `content/` a `scripts/` pouze
 pro čtení. Produkční nasazení a SMTP vyžadují samostatnou konfiguraci.
+
+## Správa článků
+
+V administraci zvolte **Obsah → Přidat obsah → Článek**. Vyplňte nadpis,
+obsah, případně souhrn, náhledový obrázek s alternativním textem a kategorie.
+Po publikování se článek automaticky objeví na `/blog` a v příslušných
+kategoriích; nepublikované články se ve výpisu nezobrazují. Výpis řadí články
+od nejnovějších a po 12 položkách je stránkuje. Kategorie „Vše“ obsahuje
+všechny publikované články, i když ji u článku nezvolíte. Není-li vyplněn
+souhrn, výpis použije začátek obsahu.
+Další kategorie lze založit ve slovníku **Kategorie článků** v administraci
+taxonomie a následně je přiřadit článkům.
+
+Migrační skript výše doplňuje původním článkům souhrny a náhledy z importovaného
+archivu pouze tehdy, pokud příslušné pole ještě není vyplněné. Existující
+redakční hodnoty nepřepisuje.
+
+Integraci výpisů lze ověřit příkazem
+`docker compose exec -T drupal vendor/bin/drush php:script /var/www/html/scripts/test_article_listing.php`.
+Test vytvoří dočasné články a kategorii a po dokončení je odstraní.
 # www-restylenergy

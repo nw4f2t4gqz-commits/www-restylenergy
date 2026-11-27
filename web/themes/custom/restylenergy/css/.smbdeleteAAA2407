@@ -1,0 +1,209 @@
+.energy-node--blog {
+  background: #f6f7f8;
+  color: #626262;
+  font-size: 20px;
+  line-height: 27px;
+}
+
+.energy-node--blog .energy-node__title {
+  background: #f7f7f7;
+  color: #444;
+  font: 700 60px/75px "Outfit", sans-serif;
+  max-width: none;
+  padding: 30px max(13px, calc((100% - var(--energy-content-width)) / 2));
+  text-transform: uppercase;
+}
+
+.energy-node--blog .energy-node__body {
+  max-width: none;
+  padding: 0 12px 60px;
+  width: var(--energy-content-width);
+}
+
+.energy-node--blog .energy-node__body .vc_column-inner > div > div:has(> .wpb_single_image) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.energy-node--blog .energy-node__body .vc_column-inner > div > div:has(> .wpb_single_image) > div:not([class]) {
+  display: none;
+}
+
+.energy-node--blog .energy-node__body .vc_column-inner > div > div:has(> .wpb_single_image) > .wpb_single_image,
+.energy-node--blog .energy-node__body .vc_column-inner > div > div:has(> .wpb_single_image) > .wpb_wrapper {
+  margin: 0 3%;
+  min-width: 0;
+}
+
+.energy-node--blog .energy-node__body .vc_column-inner > div > div:has(> .wpb_single_image) > .wpb_single_image {
+  grid-row: 1;
+}
+
+.energy-node--blog .energy-node__body .vc_column-inner > div > div:has(> .wpb_single_image) > .wpb_wrapper {
+  grid-row: 2;
+  padding: 20px 20px 0;
+}
+
+.energy-node--blog .energy-node__body .vc_column-inner > div > div:has(> .wpb_single_image) > .wpb_wrapper > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.energy-node--blog .energy-node__body .wpb_single_image img {
+  aspect-ratio: 8 / 5;
+  display: block;
+  object-fit: cover;
+  width: 100%;
+}
+
+.energy-node--blog .energy-node__body .wpb_single_image .vc_single_image-wrapper > div {
+  display: none;
+}
+
+.energy-node--blog .energy-node__body .vc_column-inner > div > div:has(> .wpb_single_image) > .wpb_wrapper > div > div:nth-child(1) {
+  margin-bottom: 8px;
+  order: 2;
+}
+
+.energy-node--blog .energy-node__body .vc_column-inner > div > div:has(> .wpb_single_image) > .wpb_wrapper > div > div:nth-child(2) {
+  order: 1;
+}
+
+.energy-node--blog .energy-node__body .vc_column-inner > div > div:has(> .wpb_single_image) > .wpb_wrapper > div > div:nth-child(3) {
+  font: 400 17px/23.8px "Open Sans", sans-serif;
+  margin-bottom: 15px;
+  min-height: 95.2px;
+  order: 3;
+}
+
+.energy-node--blog .energy-node__body .vc_column-inner > div > div:has(> .wpb_single_image) > .wpb_wrapper > div > div:nth-child(4) {
+  margin: 20px -20px 0;
+  order: 4;
+  padding: 7px 15px;
+}
+
+.energy-node--blog .energy-node__body h4 {
+  color: #161922;
+  display: -webkit-box;
+  font: 700 20px/25px "Outfit", sans-serif;
+  height: 50px;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  margin: 0 0 15px;
+  overflow: hidden;
+  text-transform: uppercase;
+}
+
+.energy-node--blog .energy-node__body h4 a,
+.energy-node--blog .energy-node__body li a,
+.energy-node--blog .energy-node__body .vc_column-inner > div > div:has(> .wpb_single_image) > .wpb_wrapper > div > div:nth-child(4) a {
+  text-decoration: none;
+}
+
+.energy-node--blog .energy-node__body .vc_column-inner > div > div:has(> .wpb_single_image) > .wpb_wrapper > div > div:first-child span {
+  display: none;
+}
+
+.energy-node--blog .energy-node__body ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 5px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.energy-node--blog .energy-node__body li a {
+  background: #979797;
+  color: #fff;
+  display: block;
+  font: 400 14px/27px "Open Sans", sans-serif;
+  padding: 1px 5px;
+}
+
+.energy-node--blog .energy-node__body li {
+  min-height: 29.625px;
+}
+
+.energy-node--blog .energy-node__body li a[href^="/category/chytra-domacnost"] { background: #2e3332; }
+.energy-node--blog .energy-node__body li a[href^="/category/fotovoltaika"] { background: #ce8b2a; }
+.energy-node--blog .energy-node__body li a[href^="/category/rekuperace"] { background: #489cdb; }
+.energy-node--blog .energy-node__body li a[href^="/category/studie"] { background: #339951; }
+.energy-node--blog .energy-node__body li a[href^="/category/tepelna-cerpadla"] { background: #cf2127; }
+.energy-node--blog .energy-node__body li a[href^="/category/vse"] { background: transparent; color: #626262; }
+
+.energy-node--blog .energy-node__body .vc_column-inner > div > div:has(> .wpb_single_image) > .wpb_wrapper > div > div:nth-child(4) > div:first-child {
+  display: none;
+}
+
+.energy-node--blog .energy-node__body .vc_column-inner > div > div:has(> .wpb_single_image) > .wpb_wrapper > div > div:nth-child(4) a {
+  border: 2px solid #000;
+  color: #000;
+  display: inline-block;
+  font: 700 18px/55px "Open Sans", sans-serif;
+  height: 60px;
+  min-width: 195px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+@media (max-width: 767.99px) {
+  .energy-node--blog {
+    font-size: 15px;
+    line-height: 20px;
+  }
+
+  .energy-node--blog .energy-node__title {
+    font-size: 45px;
+    line-height: 56px;
+    padding-inline: 13px;
+  }
+
+  .energy-node--blog .energy-node__body {
+    padding: 0 13px 40px;
+    width: 100%;
+  }
+
+  .energy-node--blog .energy-node__body .vc_column-inner > div > div:has(> .wpb_single_image) {
+    display: block;
+  }
+
+  .energy-node--blog .energy-node__body .vc_column-inner > div > div:has(> .wpb_single_image) > .wpb_single_image,
+  .energy-node--blog .energy-node__body .vc_column-inner > div > div:has(> .wpb_single_image) > .wpb_wrapper {
+    margin-inline: 0;
+  }
+
+  .energy-node--blog .energy-node__body .vc_column-inner > div > div:has(> .wpb_single_image) > .wpb_wrapper {
+    margin-bottom: 20px;
+  }
+
+  .energy-node--blog .energy-node__body .vc_column-inner > div > div:has(> .wpb_single_image) > .wpb_wrapper:last-child {
+    margin-bottom: 0;
+  }
+
+  .energy-node--blog .energy-node__body h4 {
+    font-size: 15px;
+    line-height: 19px;
+  }
+
+  .energy-node--blog .energy-node__body li a {
+    line-height: 20px;
+  }
+
+  .energy-node--blog .energy-node__body li {
+    min-height: 22.625px;
+  }
+
+  .energy-node--blog .energy-node__body .vc_column-inner > div > div:has(> .wpb_single_image) > .wpb_wrapper > div > div:nth-child(3) {
+    font-size: 12.75px;
+    line-height: 17.85px;
+    min-height: 71.4px;
+  }
+
+  .energy-node--blog .energy-node__body .vc_column-inner > div > div:has(> .wpb_single_image) > .wpb_wrapper > div > div:nth-child(4) a {
+    font-size: 15px;
+    height: 50px;
+    line-height: 45px;
+    min-width: 125px;
+  }
+}

@@ -1,0 +1,589 @@
+.energy-node--service {
+  background: #f6f7f8;
+  color: #626262;
+  font-size: 20px;
+  line-height: 1.35;
+}
+
+.energy-node--service-study {
+  --service-color: #339951;
+  --service-hero-padding: 241px;
+}
+
+.energy-node--service-solar {
+  --service-color: #ce8b2a;
+  --service-hero-padding: 170px;
+}
+
+.energy-node--service-heat {
+  --service-color: #cf2127;
+  --service-hero-padding: 145px;
+}
+
+.energy-node--service-ventilation {
+  --service-color: #489cdb;
+  --service-hero-padding: 161px;
+}
+
+.energy-node--service-smart-home {
+  --service-color: #2e3332;
+  --service-hero-padding: 255px;
+}
+
+.energy-node--service .energy-node__body {
+  max-width: none;
+  padding: 0 12px 4rem;
+  width: calc(var(--energy-content-width) + 24px);
+}
+
+.energy-node--service .energy-node__body .vc_row:has(h1) {
+  min-height: 720px;
+  padding: var(--service-hero-padding) max(12px, calc((100vw - var(--energy-content-width)) / 2 + 12px)) 80px;
+}
+
+.energy-node--service .energy-node__body .vc_row:has(h1)::before {
+  display: none;
+}
+
+.energy-node--service .energy-node__body .vc_row:has(h1) > img.rev-slidebg {
+  object-position: left center;
+}
+
+.energy-node--service .energy-node__body .vc_row:has(h1) h1 {
+  color: #fff;
+  font: 700 60px/76px "Outfit", sans-serif;
+  margin: 0 0 15px;
+  max-width: 786px;
+  text-transform: uppercase;
+}
+
+.energy-node--service .energy-node__body .vc_row:has(h1) h1 span {
+  font-size: 40px;
+  line-height: 60px;
+}
+
+.energy-node--service .energy-node__body .vc_row:has(h1) .wpb_column {
+  max-width: 786px;
+}
+
+.energy-node--service .energy-node__body .vc_row:has(h1) p {
+  margin-bottom: 15px;
+}
+
+.energy-node--service .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(2) {
+  background: var(--service-color);
+  color: #fff;
+  margin-left: calc(50% - 50vw);
+  min-height: 258px;
+  padding: 40px max(12px, calc((100vw - var(--energy-content-width)) / 2 + 12px)) 25px;
+  width: 100vw;
+}
+
+.energy-node--service .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(2) .wpb_row > .wpb_wrapper {
+  align-items: flex-start;
+  display: flex;
+  justify-content: center;
+}
+
+.energy-node--service .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(2) .wpb_row > .wpb_wrapper > :empty {
+  display: none;
+}
+
+.energy-node--service .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(2) .wpb_column:not(:has(img, p, a, h1, h2, h3)) {
+  display: none;
+}
+
+.energy-node--service .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(2) .wpb_column {
+  flex: 1 1 0;
+  padding: 12px;
+  text-align: center;
+}
+
+.energy-node--service-smart-home .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(2) .wpb_column:nth-of-type(3),
+.energy-node--service-smart-home .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(2) .wpb_column:nth-of-type(6) {
+  flex-grow: 1.2;
+}
+
+.energy-node--service-smart-home .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(2) .wpb_column:nth-of-type(4) {
+  flex-grow: 0.9;
+}
+
+.energy-node--service-smart-home .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(2) .wpb_column:nth-of-type(5) {
+  flex-grow: 0.8;
+}
+
+.energy-node--service .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(2) p {
+  line-height: 25.2px;
+  margin-bottom: 15px;
+}
+
+.energy-node--service .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(3) {
+  padding: 80px 12px 0;
+}
+
+.energy-node--service .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(3) h2 {
+  color: #161922;
+  font: 400 40px/50px "Outfit", sans-serif;
+  margin: 0;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.energy-node--service .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(3) h2 strong {
+  font-size: 60px;
+  line-height: 90px;
+}
+
+.energy-node--service .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(4) {
+  margin: 40px 12px 60px;
+}
+
+.energy-node--service .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(4) > .wpb_wrapper {
+  align-items: center;
+  display: grid;
+  gap: 30px;
+  grid-template-columns: 1.2fr 0.8fr 1fr;
+}
+
+.energy-node--service .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(4) .wpb_row:nth-child(2) {
+  text-align: center;
+}
+
+.energy-node--service .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(4) .wpb_row:last-child > .wpb_wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  justify-content: flex-end;
+}
+
+.energy-node--service .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(4) .wpb_row:last-child p {
+  align-items: center;
+  display: flex;
+  font-size: 16px;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.energy-node--service .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(4) a.button {
+  background: #000;
+  font-size: 18px;
+  padding: 12px 20px;
+}
+
+.energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) h2 {
+  color: #161922;
+  font: 700 60px/90px "Outfit", sans-serif;
+  margin: 0;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(6) {
+  padding-top: 50px;
+}
+
+.energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(6) .wpb_row .wpb_row {
+  padding: 50px 40px 30px;
+}
+
+.energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(6) p {
+  line-height: 1.362;
+  margin-bottom: 23px;
+  padding-left: 60px;
+  position: relative;
+}
+
+.energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(6) p strong {
+  font-size: 40px;
+  font-family: "Outfit", sans-serif;
+  left: 0;
+  position: absolute;
+}
+
+.energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(6) .wpb_single_image img {
+  display: block;
+  width: 100%;
+}
+
+.energy-node--service .energy-node__body div:has(> div > figure) {
+  display: flex;
+  gap: 30px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+
+.energy-node--service .energy-node__body div:has(> div > figure) > div:has(> figure) {
+  flex: 0 0 min(440px, 85%);
+  scroll-snap-align: center;
+}
+
+.energy-node--service .energy-node__body figure img {
+  display: block;
+  height: 250px;
+  object-fit: cover;
+  width: 100%;
+}
+
+.energy-node--service .energy-node__body figcaption {
+  background: #fff;
+  color: #333;
+  font-size: 15px;
+  line-height: 19px;
+  padding: 15px;
+}
+
+.energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(2) {
+  min-height: 0;
+  padding-bottom: 0;
+}
+
+.energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(2) .wpb_column {
+  padding-top: 0;
+}
+
+.energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(3) {
+  padding-top: 40px;
+}
+
+.energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(4) {
+  margin-bottom: 30px;
+}
+
+.energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(6) .wpb_row .wpb_row {
+  padding-left: 52px;
+  padding-right: 68px;
+}
+
+.energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(7) {
+  margin-left: calc(50% - 50vw);
+  padding: 40px 12px;
+  text-align: center;
+  width: 100vw;
+}
+
+.energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(7) h2 {
+  color: #161922;
+  font: 700 60px/90px "Outfit", sans-serif;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(7) p {
+  line-height: 27.24px;
+  margin: 0 0 15px;
+}
+
+.energy-node--service-study .study-gallery {
+  position: relative;
+}
+
+.energy-node--service-study .energy-node__body div:has(> div > figure) {
+  gap: 0;
+  scrollbar-width: none;
+}
+
+.energy-node--service-study .energy-node__body div:has(> div > figure)::-webkit-scrollbar {
+  display: none;
+}
+
+.energy-node--service-study .energy-node__body div:has(> div > figure) > div:has(> figure) {
+  flex-basis: 100%;
+}
+
+.energy-node--service-study .energy-node__body figure {
+  margin: 0 auto;
+  max-width: 440px;
+}
+
+.energy-node--service-study .energy-node__body figcaption {
+  background: transparent;
+  color: #080808;
+  font: 700 20px/27px "Outfit", sans-serif;
+  padding: 15px 10px;
+  text-align: justify;
+}
+
+.study-gallery__button {
+  background: #fff;
+  border: 0;
+  cursor: pointer;
+  height: 48px;
+  position: absolute;
+  top: 125px;
+  width: 48px;
+}
+
+.study-gallery__button::before {
+  border-bottom: 3px solid #444;
+  border-left: 3px solid #444;
+  content: "";
+  display: inline-block;
+  height: 15px;
+  transform: rotate(45deg);
+  width: 15px;
+}
+
+.study-gallery__button--previous {
+  left: 0;
+}
+
+.study-gallery__button--next {
+  right: 0;
+}
+
+.study-gallery__button--next::before {
+  transform: rotate(225deg);
+}
+
+.energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(9) {
+  margin-left: calc(50% - 50vw);
+  min-height: 476px;
+  overflow: visible;
+  padding: 130px max(12px, calc((100vw - var(--energy-content-width)) / 2 + 12px)) 0;
+  width: 100vw;
+}
+
+.energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(9) > .wpb_wrapper > .wpb_row > .wpb_wrapper {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: 2fr 3fr;
+}
+
+.energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(9) .wpb_wrapper > :empty {
+  display: none;
+}
+
+.energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(9) .wpb_row .wpb_row > .wpb_wrapper {
+  align-items: start;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(9) .wpb_row .wpb_row .wpb_column:has(h3),
+.energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(9) .wpb_row .wpb_row .wpb_column:last-of-type {
+  width: 100%;
+}
+
+.energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(9) .wpb_single_image {
+  height: 280px;
+}
+
+.energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(9) h3 {
+  color: #fff;
+  font: 700 40px/55px "Outfit", sans-serif;
+  margin: 0 0 15px;
+  text-transform: uppercase;
+}
+
+.energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(9) h3:nth-child(2) {
+  margin-bottom: 54px;
+}
+
+.energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(9) p {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  margin: 0 20px 15px 0;
+}
+
+.energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(9) p img {
+  max-height: 20px;
+  width: auto;
+}
+
+.energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(9) a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(9) a.button {
+  background: transparent;
+  border: 2px solid #fff;
+  border-radius: 0;
+  font: 700 18px/21.6px "Outfit", sans-serif;
+  padding: 12px 20px;
+}
+
+@media (width > 767px) and (width < 768px) {
+  .energy-node--service-study {
+    --energy-content-width: calc(100vw - 50px);
+  }
+}
+
+@media (max-width: 767px) {
+  .energy-node--service {
+    font-size: 15px;
+    line-height: 20px;
+  }
+
+  .energy-node--service-study,
+  .energy-node--service-ventilation,
+  .energy-node--service-smart-home {
+    --service-hero-padding: 100px;
+  }
+
+  .energy-node--service-solar {
+    --service-hero-padding: 160px;
+  }
+
+  .energy-node--service .energy-node__body {
+    padding: 0 13px 4rem;
+    width: 100%;
+  }
+
+  .energy-node--service .energy-node__body .vc_row:has(h1) {
+    min-height: 0;
+    padding: var(--service-hero-padding) 13px 80px;
+  }
+
+  .energy-node--service .energy-node__body .vc_row:has(h1) h1 {
+    font-size: 28px;
+    line-height: 57px;
+  }
+
+  .energy-node--service .energy-node__body .vc_row:has(h1) h1 span {
+    font-size: 22px;
+    line-height: 38px;
+  }
+
+  .energy-node--service-solar .energy-node__body .vc_row:has(h1),
+  .energy-node--service-heat .energy-node__body .vc_row:has(h1),
+  .energy-node--service-smart-home .energy-node__body .vc_row:has(h1) {
+    padding-bottom: 100px;
+  }
+
+  .energy-node--service-ventilation .energy-node__body .vc_row:has(h1) {
+    padding-bottom: 50px;
+  }
+
+  .energy-node--service-heat .energy-node__body .vc_row:has(h1) h1 {
+    padding: 15px;
+  }
+
+  .energy-node--service-heat .energy-node__body .vc_row:has(h1) h1 span {
+    font-size: 24px;
+    line-height: 1.2;
+  }
+
+  .energy-node--service .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(2) {
+    min-height: 0;
+    padding: 40px 13px 25px;
+  }
+
+  .energy-node--service .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(2) .wpb_row > .wpb_wrapper {
+    display: block;
+  }
+
+  .energy-node--service .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(3) {
+    padding: 40px 0 0;
+  }
+
+  .energy-node--service .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(3) h2 {
+    font-size: 22px;
+    line-height: 38px;
+  }
+
+  .energy-node--service .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(3) h2 strong {
+    font-size: 33px;
+    line-height: 49.5px;
+  }
+
+  .energy-node--service .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(4) {
+    margin: 0 0 30px;
+  }
+
+  .energy-node--service .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(4) > .wpb_wrapper {
+    display: block;
+    text-align: center;
+  }
+
+  .energy-node--service .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(4) .wpb_row:last-child > .wpb_wrapper {
+    justify-content: center;
+  }
+
+  .energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) h2 {
+    font-size: 33px;
+    line-height: 49.5px;
+  }
+
+  .energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(6) .wpb_row .wpb_row {
+    padding: 0 55px 70px 40px;
+  }
+
+  .energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(2) .wpb_column {
+    font-size: 13px;
+    padding: 0;
+  }
+
+  .energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(4) {
+    margin: 40px 0 30px;
+  }
+
+  .energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(4) p,
+  .energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(6) p {
+    font-size: 13px;
+    line-height: 27.24px;
+  }
+
+  .energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(6) {
+    padding-top: 50px;
+  }
+
+  .energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(6) p {
+    margin-bottom: 27px;
+    padding-left: 50px;
+  }
+
+  .energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(6) p strong {
+    font: 700 30px/27.24px "Outfit", sans-serif;
+  }
+
+  .energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(7) {
+    padding: 0 13px 20px;
+  }
+
+  .energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(7) h2 {
+    font-size: 33px;
+    line-height: 49.5px;
+  }
+
+  .energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(7) p {
+    font-size: 13px;
+  }
+
+  .energy-node--service-study .energy-node__body figure {
+    max-width: calc(100% - 60px);
+  }
+
+  .energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(9) {
+    min-height: 0;
+    padding: 50px 13px 40px;
+    text-align: center;
+  }
+
+  .energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(9) > .wpb_wrapper > .wpb_row > .wpb_wrapper {
+    display: block;
+  }
+
+  .energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(9) .wpb_row .wpb_row > .wpb_wrapper {
+    justify-content: center;
+  }
+
+  .energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(9) h3 {
+    font-size: 22px;
+    line-height: 30.6px;
+  }
+
+  .energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(9) h3:nth-child(2) {
+    margin-bottom: 35px;
+  }
+
+  .energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(9) p {
+    font-size: 13px;
+  }
+
+  .energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(9) .wpb_single_image {
+    height: auto;
+    margin-top: 80px;
+  }
+}
