@@ -37,6 +37,11 @@ Použité DB proměnné jsou dostupné uvnitř kontejneru. Lokální Mailpit UI 
 Drupal běží na `http://127.0.0.1:8082` a posílá hlavičku `X-Robots-Tag:
 noindex, nofollow`.
 
+Pokud je projekt na síťovém disku a po jeho opětovném připojení Docker vrací
+chyby přístupu k souborům tématu, může být připojení disku v Docker Desktopu
+zastaralé. Ověřte připojení disku a případně restartujte Docker Desktop;
+restart ovlivní i ostatní běžící kontejnery.
+
 Pro českou administraci:
 
 ```sh

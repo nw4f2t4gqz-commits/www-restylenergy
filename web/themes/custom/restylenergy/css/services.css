@@ -10,6 +10,10 @@
   --service-hero-padding: 241px;
 }
 
+.energy-node--service-study .energy-node__body .vc_row:has(h1) h1 span {
+  font-weight: 300;
+}
+
 .energy-node--service-solar {
   --service-color: #ce8b2a;
   --service-hero-padding: 170px;
@@ -179,29 +183,44 @@
 }
 
 .energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(6) {
-  padding-top: 50px;
+  padding: 50px 0 40px;
 }
 
 .energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(6) .wpb_row .wpb_row {
-  padding: 50px 40px 30px;
+  padding: 20px 15px 20px 0;
+}
+
+.energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(6) .wpb_row .wpb_row > .wpb_wrapper {
+  background: #fff;
+  padding: 30px 52px 0;
 }
 
 .energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(6) p {
   line-height: 1.362;
-  margin-bottom: 23px;
+  margin-bottom: 15px;
   padding-left: 60px;
   position: relative;
 }
 
 .energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(6) p strong {
+  color: #000;
   font-size: 40px;
   font-family: "Outfit", sans-serif;
   left: 0;
   position: absolute;
 }
 
+.energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(6) .wpb_column:has(.wpb_single_image) {
+  padding-top: 10px;
+}
+
+.energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(6) .vc_single_image-wrapper {
+  background: var(--service-color);
+}
+
 .energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(6) .wpb_single_image img {
   display: block;
+  opacity: 0;
   width: 100%;
 }
 
@@ -234,10 +253,13 @@
 
 .energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(2) {
   min-height: 0;
+  padding-left: max(0px, calc((100vw - var(--energy-content-width)) / 2));
   padding-bottom: 0;
+  padding-right: max(0px, calc((100vw - var(--energy-content-width)) / 2));
 }
 
 .energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(2) .wpb_column {
+  font-weight: 700;
   padding-top: 0;
 }
 
@@ -249,14 +271,14 @@
   margin-bottom: 30px;
 }
 
-.energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(6) .wpb_row .wpb_row {
-  padding-left: 52px;
-  padding-right: 68px;
+.energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(4) a.button {
+  border-radius: 0;
+  font: 700 18px/21.6px "Outfit", sans-serif;
 }
 
 .energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(7) {
   margin-left: calc(50% - 50vw);
-  padding: 40px 12px;
+  padding: 40px 12px 67px;
   text-align: center;
   width: 100vw;
 }
@@ -410,6 +432,23 @@
   }
 }
 
+@media (min-width: 768px) {
+  .energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(4) > .wpb_wrapper {
+    gap: 0;
+    grid-template-columns: 38.68% 25.16% 36.16%;
+  }
+
+  .energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(4) .wpb_row:first-child p {
+    line-height: 27.24px;
+    margin: 0 12px 15px;
+  }
+
+  .energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(4) .wpb_row:last-child > .wpb_wrapper {
+    justify-content: flex-start;
+    padding-left: 20px;
+  }
+}
+
 @media (max-width: 767px) {
   .energy-node--service {
     font-size: 15px;
@@ -434,6 +473,10 @@
   .energy-node--service .energy-node__body .vc_row:has(h1) {
     min-height: 0;
     padding: var(--service-hero-padding) 13px 80px;
+  }
+
+  .energy-node--service-study .energy-node__body .vc_row:has(h1) {
+    padding-bottom: 67px;
   }
 
   .energy-node--service .energy-node__body .vc_row:has(h1) h1 {
@@ -507,12 +550,24 @@
   }
 
   .energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(6) .wpb_row .wpb_row {
-    padding: 0 55px 70px 40px;
+    padding: 20px 15px 20px 0;
+  }
+
+  .energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(6) .wpb_row .wpb_row > .wpb_wrapper {
+    padding: 30px 40px 0;
   }
 
   .energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(2) .wpb_column {
     font-size: 13px;
     padding: 0;
+  }
+
+  .energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(2) {
+    padding: 40px 13px 50px;
+  }
+
+  .energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(3) h2 {
+    line-height: 30px;
   }
 
   .energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(4) {
@@ -526,12 +581,15 @@
   }
 
   .energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(6) {
-    padding-top: 50px;
+    padding-top: 0;
   }
 
   .energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(6) p {
-    margin-bottom: 27px;
     padding-left: 50px;
+  }
+
+  .energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(6) .wpb_column:has(.wpb_single_image) {
+    padding-top: 13px;
   }
 
   .energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(6) p strong {
@@ -539,7 +597,7 @@
   }
 
   .energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(7) {
-    padding: 0 13px 20px;
+    padding: 0 13px 36px;
   }
 
   .energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(7) h2 {
