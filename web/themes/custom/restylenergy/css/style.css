@@ -213,26 +213,35 @@ textarea {
   position: relative;
 }
 
-.offers-menu__items {
-  background: #fff;
-  box-shadow: 0 12px 30px rgb(0 0 0 / 14%);
-  display: none;
-  left: -1.5rem;
-  min-width: 250px;
-  padding: 0.65rem 0;
-  position: absolute;
-  text-transform: none;
-  top: 100%;
+.offers-menu summary {
+  padding: 39px 0;
 }
 
-.offers-menu[open] .offers-menu__items,
-.offers-menu:hover .offers-menu__items,
-.offers-menu:focus-within .offers-menu__items {
+.main-navigation > a:is(:hover, :focus-visible),
+.offers-menu:is(:hover, [open], :focus-within) summary,
+.offers-menu__items a:is(:hover, :focus-visible) {
+  color: #6dadca;
+}
+
+.offers-menu__items {
+  background: #f2f2f2;
+  box-shadow: 0 4px 8px rgb(0 0 0 / 5%);
+  color: #5f5f5f;
+  display: none;
+  font: 400 20px/27px "Open Sans", Arial, sans-serif;
+  left: -20px;
+  position: absolute;
+  top: 100%;
+  width: 200px;
+}
+
+.offers-menu[open] .offers-menu__items {
   display: grid;
 }
 
 .offers-menu__items a {
-  padding: 0.55rem 1.5rem;
+  border-bottom: 1px solid rgb(0 0 0 / 5%);
+  padding: 10px 20px;
   text-decoration: none;
 }
 
@@ -572,9 +581,79 @@ textarea {
   z-index: 1;
 }
 
-.path-frontpage .energy-node__body > div > div > .vc_row:nth-child(3) .icon-title img {
+.path-frontpage .energy-node__body > div > div > .vc_row:nth-child(3) .icon-title :is(img, svg) {
   height: 76px;
   width: auto;
+}
+
+.service-icon__study {
+  animation: service-icon-compass 5s ease-in-out infinite;
+  transform-origin: 34px 14px;
+}
+
+.service-icon__sun {
+  animation: service-icon-pulse 3s ease-in-out infinite;
+}
+
+.service-icon__fan {
+  animation: service-icon-spin 6s linear infinite;
+  transform-origin: 33.612px 32.412px;
+}
+
+.service-icon__wind,
+.service-icon__signal {
+  animation: service-icon-pulse 3.6s ease-in-out infinite;
+}
+
+.service-icon__wind:nth-child(2),
+.service-icon__signal:nth-child(3) {
+  animation-delay: -1.2s;
+}
+
+.service-icon__wind:nth-child(3),
+.service-icon__signal:nth-child(4) {
+  animation-delay: -2.4s;
+}
+
+.service-icon:not(.is-visible) :is(.service-icon__study, .service-icon__sun, .service-icon__fan, .service-icon__wind, .service-icon__signal),
+.service-icons-paused .service-icon :is(.service-icon__study, .service-icon__sun, .service-icon__fan, .service-icon__wind, .service-icon__signal) {
+  animation-play-state: paused;
+}
+
+@keyframes service-icon-compass {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(6deg); }
+}
+
+@keyframes service-icon-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+@keyframes service-icon-spin {
+  to { transform: rotate(360deg); }
+}
+
+.service-icons-toggle {
+  background: transparent;
+  border: 0;
+  color: #444;
+  cursor: pointer;
+  display: block;
+  font: 400 14px/1.5 "Open Sans", Arial, sans-serif;
+  margin: 8px 0 0 auto;
+  padding: 4px;
+  text-decoration: underline;
+}
+
+.service-icons-toggle[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-icon :is(.service-icon__study, .service-icon__sun, .service-icon__fan, .service-icon__wind, .service-icon__signal) {
+    animation: none;
+  }
 }
 
 .path-frontpage .energy-node__body > div > div > .vc_row:nth-child(3) h4 {
@@ -1296,7 +1375,7 @@ textarea {
     height: 200px;
   }
 
-  .path-frontpage .energy-node__body > div > div > .vc_row:nth-child(3) .icon-title img {
+  .path-frontpage .energy-node__body > div > div > .vc_row:nth-child(3) .icon-title :is(img, svg) {
     height: 50px;
   }
 

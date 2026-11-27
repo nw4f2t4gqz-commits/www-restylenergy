@@ -278,7 +278,7 @@
 
 .energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(7) {
   margin-left: calc(50% - 50vw);
-  padding: 40px 12px 67px;
+  padding: 40px 12px 55px;
   text-align: center;
   width: 100vw;
 }
@@ -295,34 +295,60 @@
   margin: 0 0 15px;
 }
 
-.energy-node--service-study .study-gallery {
+:is(.energy-node--service-study, .energy-node--service-solar, .energy-node--service-heat, .energy-node--service-ventilation) .study-gallery {
+  padding: 10px 0;
   position: relative;
 }
 
-.energy-node--service-study .energy-node__body div:has(> div > figure) {
-  gap: 0;
-  scrollbar-width: none;
+:is(.energy-node--service-study, .energy-node--service-solar, .energy-node--service-heat, .energy-node--service-ventilation) .energy-node__body .study-gallery__slides {
+  gap: 30px;
+  margin: 0 auto;
+  max-width: 1380px;
+  overflow: hidden;
+  position: relative;
+  width: calc(100% - 96px);
+  z-index: 1;
 }
 
-.energy-node--service-study .energy-node__body div:has(> div > figure)::-webkit-scrollbar {
+:is(.energy-node--service-study, .energy-node--service-solar, .energy-node--service-heat, .energy-node--service-ventilation) .energy-node__body .study-gallery__slides > div[hidden],
+:is(.energy-node--service-study, .energy-node--service-solar, .energy-node--service-heat, .energy-node--service-ventilation) .energy-node__body .study-gallery__slides > div:empty {
   display: none;
 }
 
-.energy-node--service-study .energy-node__body div:has(> div > figure) > div:has(> figure) {
-  flex-basis: 100%;
+:is(.energy-node--service-study, .energy-node--service-solar, .energy-node--service-heat, .energy-node--service-ventilation) .energy-node__body .study-gallery__slides > div:has(> figure) {
+  flex: 0 0 calc((100% - 60px) / 3);
+  position: relative;
+  z-index: 1;
 }
 
-.energy-node--service-study .energy-node__body figure {
+:is(.energy-node--service-study, .energy-node--service-solar, .energy-node--service-heat, .energy-node--service-ventilation) .energy-node__body .study-gallery__slides > .study-gallery__outgoing {
+  pointer-events: none;
+  position: absolute;
+  z-index: 0;
+}
+
+:is(.energy-node--service-study, .energy-node--service-solar, .energy-node--service-heat, .energy-node--service-ventilation) .energy-node__body figure {
   margin: 0 auto;
   max-width: 440px;
 }
 
-.energy-node--service-study .energy-node__body figcaption {
+:is(.energy-node--service-study, .energy-node--service-solar, .energy-node--service-heat, .energy-node--service-ventilation) .energy-node__body figcaption {
   background: transparent;
   color: #080808;
-  font: 700 20px/27px "Outfit", sans-serif;
-  padding: 15px 10px;
+  font: 700 20px/28px "Outfit", sans-serif;
+  padding: 10px;
   text-align: justify;
+}
+
+@media (max-width: 1199px) {
+  :is(.energy-node--service-study, .energy-node--service-solar, .energy-node--service-heat, .energy-node--service-ventilation) .energy-node__body .study-gallery__slides {
+    gap: 0;
+    width: 100%;
+  }
+
+  :is(.energy-node--service-study, .energy-node--service-solar, .energy-node--service-heat, .energy-node--service-ventilation) .energy-node__body .study-gallery__slides > div:has(> figure) {
+    flex-basis: 100%;
+  }
 }
 
 .study-gallery__button {
@@ -331,7 +357,8 @@
   cursor: pointer;
   height: 48px;
   position: absolute;
-  top: 125px;
+  top: 50%;
+  transform: translateY(-50%);
   width: 48px;
 }
 
@@ -609,7 +636,7 @@
     font-size: 13px;
   }
 
-  .energy-node--service-study .energy-node__body figure {
+  :is(.energy-node--service-study, .energy-node--service-solar, .energy-node--service-heat, .energy-node--service-ventilation) .energy-node__body figure {
     max-width: calc(100% - 60px);
   }
 
@@ -643,5 +670,1314 @@
   .energy-node--service-study .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(9) .wpb_single_image {
     height: auto;
     margin-top: 80px;
+  }
+}
+
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(2) .wpb_column {
+  font-weight: 700;
+  padding: 0 12px;
+}
+
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(2) .wpb_column:nth-of-type(3) img {
+  width: 116px;
+}
+
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(2) .wpb_column:nth-of-type(4) img {
+  width: 88px;
+}
+
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5),
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(6),
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(7),
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(10) {
+  margin-left: calc(50% - 50vw);
+  width: 100vw;
+}
+
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) {
+  padding: 81px max(12px, calc((100vw - var(--energy-content-width)) / 2)) 120px;
+}
+
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) > .wpb_wrapper {
+  display: grid;
+  gap: 30px 32px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) > .wpb_wrapper > .wpb_row:is(:first-child, :nth-child(6)) {
+  color: #fff;
+  grid-column: 1 / -1;
+  text-align: center;
+}
+
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) > .wpb_wrapper > .wpb_row:first-child {
+  padding-bottom: 20px;
+}
+
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) > .wpb_wrapper > .wpb_row:nth-child(6) {
+  padding-top: 70px;
+}
+
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) > .wpb_wrapper > .wpb_row:not(:first-child, :nth-child(6)) {
+  align-self: start;
+  background: #fff;
+  padding: 50px 12px 0;
+}
+
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) > .wpb_wrapper > .wpb_row:not(:first-child, :nth-child(6)) > .wpb_wrapper {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) .wpb_row:not(:first-child, :nth-child(6)) .wpb_column:nth-child(2),
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) .wpb_column:has(.wpb_single_image) {
+  grid-column: 1 / -1;
+}
+
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) .wpb_row:not(:first-child, :nth-child(6)) .wpb_column:nth-child(2) {
+  padding: 0 35px;
+}
+
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) .wpb_column:not(:nth-child(2), :has(.wpb_single_image)) {
+  padding: 0 20px;
+}
+
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) .wpb_single_image img {
+  display: block;
+  width: 100%;
+}
+
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) h2,
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(7) h2 {
+  font: 400 40px/50px "Outfit", sans-serif;
+  margin: 0;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) h2 strong,
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(7) h2 strong,
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(6) h2,
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(12) h2 {
+  font: 700 60px/90px "Outfit", sans-serif;
+}
+
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) h3 {
+  color: inherit;
+  font: 700 30px/40px "Outfit", sans-serif;
+  margin: 0 0 15px;
+  text-transform: uppercase;
+}
+
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) > .wpb_wrapper > .wpb_row:not(:first-child, :nth-child(6)) h3 {
+  color: #161922;
+}
+
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) .wpb_row:is(:first-child, :nth-child(6)) h3:first-child {
+  margin-top: 90px;
+}
+
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) p {
+  line-height: 27.24px;
+  margin: 0 0 15px;
+}
+
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(6) {
+  background: #fff;
+  padding: 80px max(12px, calc((100vw - var(--energy-content-width)) / 2)) 30px;
+  text-align: center;
+}
+
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(6) h2,
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(12) h2 {
+  color: #161922;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(6) .wpb_row:last-child > .wpb_wrapper {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(6) .wpb_row:last-child .wpb_column {
+  flex: 0 0 25%;
+  padding: 25px 12px;
+}
+
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(7) {
+  padding: 90px 27px 0;
+}
+
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(7) h2 {
+  color: #161922;
+}
+
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(7) .wpb_row:last-child {
+  padding: 90px 0 40px;
+}
+
+.energy-node--service-solar .energy-node__body .study-gallery__slides figure img {
+  aspect-ratio: 481 / 299;
+  height: auto;
+  object-fit: cover;
+}
+
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(8) > .wpb_wrapper {
+  display: grid;
+  gap: 30px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(8) .wpb_row .wpb_row {
+  padding-top: 10px;
+}
+
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(8) .wpb_row .wpb_row > .wpb_wrapper {
+  background: #fff;
+  margin-bottom: 30px;
+  padding: 30px 52px 0;
+}
+
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(8) p {
+  line-height: 27.24px;
+  margin: 0 0 15px;
+  padding-left: 60px;
+  position: relative;
+}
+
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(8) p strong {
+  color: #000;
+  font: 700 40px/27.24px "Outfit", sans-serif;
+  left: 0;
+  position: absolute;
+}
+
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(8) .wpb_single_image img {
+  display: block;
+  width: 100%;
+}
+
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(9) {
+  padding: 30px 12px 20px;
+  text-align: center;
+}
+
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(9) a.button {
+  background: #000;
+  border-radius: 0;
+  font: 700 18px/21.6px "Outfit", sans-serif;
+}
+
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(10) {
+  color: #fff;
+  padding: 70px max(12px, calc((100vw - var(--energy-content-width)) / 2)) 0;
+}
+
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(10) > .wpb_wrapper > .wpb_row > .wpb_wrapper,
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(11) .wpb_row > .wpb_wrapper {
+  align-items: center;
+  display: grid;
+  gap: 24px;
+  grid-template-columns: 1fr 2fr;
+}
+
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(10) .wpb_row > .wpb_wrapper > :empty,
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(11) .wpb_row > .wpb_wrapper > :empty {
+  display: none;
+}
+
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(10) h3,
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(11) h3 {
+  color: inherit;
+  font: 700 46px/54px "Outfit", sans-serif;
+  margin: 0 0 15px;
+  text-transform: uppercase;
+}
+
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(10) ul,
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(11) ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(10) li,
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(11) li {
+  margin-bottom: 12px;
+  padding-left: 20px;
+  position: relative;
+}
+
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(10) li::before,
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(11) li::before {
+  color: var(--service-color);
+  content: "\2022";
+  left: 0;
+  position: absolute;
+}
+
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(10) .wpb_row .wpb_row > .wpb_wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
+
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(10) .wpb_row .wpb_row .wpb_column:has(h3),
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(10) .wpb_row .wpb_row .wpb_column:last-child {
+  flex: 0 0 100%;
+}
+
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(10) p img {
+  max-height: 20px;
+  width: auto;
+}
+
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(10) a {
+  color: #fff;
+}
+
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(10) a.button {
+  background: transparent;
+  border: 2px solid #fff;
+  border-radius: 0;
+}
+
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(11) {
+  background: #fff;
+  margin: 150px 0 0;
+  padding: 50px;
+}
+
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(11) h3 {
+  color: #161922;
+  overflow-wrap: anywhere;
+}
+
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(11) > .wpb_wrapper > .wpb_row > .wpb_wrapper {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(12) {
+  padding: 60px 12px 10px;
+  text-align: center;
+}
+
+@media (min-width: 768px) and (max-width: 1399px) {
+  .energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(11) > .wpb_wrapper > .wpb_row > .wpb_wrapper {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) {
+    padding: 30px 13px 60px;
+  }
+
+  .energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) > .wpb_wrapper,
+  .energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(8) > .wpb_wrapper,
+  .energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(10) > .wpb_wrapper > .wpb_row > .wpb_wrapper,
+  .energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(11) .wpb_row > .wpb_wrapper {
+    display: block;
+  }
+
+  .energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) > .wpb_wrapper > .wpb_row:not(:first-child, :nth-child(6)) {
+    margin-bottom: 30px;
+    padding: 50px 0 0;
+  }
+
+  .energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) > .wpb_wrapper > .wpb_row:not(:first-child, :nth-child(6)) > .wpb_wrapper {
+    display: block;
+  }
+
+  .energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) .wpb_row:not(:first-child, :nth-child(6)) .wpb_column:nth-child(2),
+  .energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) .wpb_column:not(:nth-child(2), :has(.wpb_single_image)) {
+    padding: 0 8px;
+  }
+
+  .energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) .wpb_row:first-child h3:first-child {
+    margin-top: 20px;
+  }
+
+  .energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) p {
+    font-size: 13px;
+  }
+
+  .energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) h2,
+  .energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(7) h2 {
+    font-size: 22px;
+    line-height: 38px;
+  }
+
+  .energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) h2 strong,
+  .energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(7) h2 strong,
+  .energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(6) h2,
+  .energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(12) h2 {
+    font-size: 33px;
+    line-height: 49.5px;
+  }
+
+  .energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) h3 {
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  .energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(6) {
+    padding-top: 30px;
+  }
+
+  .energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(6) p {
+    font-size: 13px;
+    line-height: 27.24px;
+  }
+
+  .energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(6) .wpb_row:last-child .wpb_column {
+    flex-basis: 100%;
+    padding: 10px 12px;
+  }
+
+  .energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(7) {
+    padding-top: 30px;
+  }
+
+  .energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(10) h3,
+  .energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(11) h3 {
+    font-size: 26px;
+    line-height: 32px;
+  }
+
+  .energy-node--service-solar .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(11) {
+    padding: 30px;
+  }
+}
+
+.energy-node--service-heat .energy-node__body .vc_row:has(h1) .wpb_column:has(h1) {
+  padding-bottom: 40px;
+}
+
+.energy-node--service-heat .energy-node__body .vc_row:has(h1) .wpb_column:has(a.button) {
+  margin-bottom: 20px;
+}
+
+.energy-node--service-heat .energy-node__body .vc_row:has(h1) a.button,
+.energy-node--service-heat .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(9) a.button {
+  background: transparent;
+  border: 2px solid #fff;
+  border-radius: 0;
+  color: #fff;
+  font: 700 18px/21.6px "Outfit", sans-serif;
+  padding: 12px 20px;
+}
+
+.energy-node--service-heat .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5),
+.energy-node--service-heat .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(6),
+.energy-node--service-heat .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(9) {
+  margin-left: calc(50% - 50vw);
+  width: 100vw;
+}
+
+.energy-node--service-heat .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) {
+  color: #fff;
+  padding: 81px max(12px, calc((100vw - var(--energy-content-width)) / 2)) 80px;
+}
+
+.energy-node--service-heat .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) > .wpb_wrapper > .wpb_row:first-child {
+  padding: 0 12px 40px;
+  text-align: center;
+}
+
+.energy-node--service-heat .energy-node__body > div > div:nth-child(2) > .vc_row:is(:nth-child(5), :nth-child(6)) h2 {
+  color: inherit;
+  font: 400 40px/50px "Outfit", sans-serif;
+  margin: 0;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.energy-node--service-heat .energy-node__body > div > div:nth-child(2) > .vc_row:is(:nth-child(5), :nth-child(6)) h2 strong {
+  font: 700 60px/90px "Outfit", sans-serif;
+}
+
+.energy-node--service-heat .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) > .wpb_wrapper > .wpb_row:first-child h3 {
+  margin: 40px 0 30px;
+}
+
+.energy-node--service-heat .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) p {
+  line-height: 27.24px;
+  margin: 0 0 15px;
+}
+
+.energy-node--service-heat .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) > .wpb_wrapper > .wpb_row:nth-child(2) > .wpb_wrapper {
+  display: grid;
+  gap: 30px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.energy-node--service-heat .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) > .wpb_wrapper > .wpb_row:nth-child(2) > .wpb_wrapper > :empty {
+  display: none;
+}
+
+.energy-node--service-heat .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) > .wpb_wrapper > .wpb_row:nth-child(2) .wpb_row {
+  align-self: start;
+  background: #fff;
+  color: #626262;
+  padding: 50px 40px 0;
+}
+
+.energy-node--service-heat .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) > .wpb_wrapper > .wpb_row:nth-child(2) h3 {
+  color: #161922;
+  font: 400 40px/40px "Outfit", sans-serif;
+  margin: 0 0 15px;
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+}
+
+.energy-node--service-heat .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) > .wpb_wrapper > .wpb_row:nth-child(2) h3 img {
+  max-height: 70px;
+  width: auto;
+}
+
+.energy-node--service-heat .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) .wpb_single_image img,
+.energy-node--service-heat .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(7) .wpb_single_image img {
+  display: block;
+  width: 100%;
+}
+
+.energy-node--service-heat .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(6) {
+  color: #161922;
+  padding: 80px 27px 0;
+}
+
+.energy-node--service-heat .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(6) .wpb_row:last-child {
+  padding: 90px 0 40px;
+}
+
+.energy-node--service-heat .energy-node__body .study-gallery__slides figure img {
+  aspect-ratio: 22 / 14.5;
+  height: auto;
+  object-fit: cover;
+}
+
+.energy-node--service-heat .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(7) > .wpb_wrapper {
+  display: grid;
+  gap: 30px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.energy-node--service-heat .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(7) .wpb_row .wpb_row {
+  padding-top: 10px;
+}
+
+.energy-node--service-heat .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(7) .wpb_row .wpb_row > .wpb_wrapper {
+  background: #fff;
+  margin-bottom: 30px;
+  padding: 30px 52px 0;
+}
+
+.energy-node--service-heat .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(7) p {
+  line-height: 27.24px;
+  margin: 0 0 15px;
+  padding-left: 60px;
+  position: relative;
+}
+
+.energy-node--service-heat .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(7) p strong {
+  color: #000;
+  font: 700 40px/27.24px "Outfit", sans-serif;
+  left: 0;
+  position: absolute;
+}
+
+.energy-node--service-heat .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(8) .wpb_row > .wpb_wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+.energy-node--service-heat .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(8) {
+  padding-bottom: 40px;
+}
+
+.energy-node--service-heat .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(8) a.button {
+  background: #000;
+  border-radius: 0;
+  font: 700 18px/21.6px "Outfit", sans-serif;
+}
+
+.energy-node--service-heat .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(9) {
+  color: #fff;
+  padding: 70px max(12px, calc((100vw - var(--energy-content-width)) / 2)) 0;
+}
+
+.energy-node--service-heat .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(9) > .wpb_wrapper > .wpb_row > .wpb_wrapper,
+.energy-node--service-heat .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(10) .wpb_row > .wpb_wrapper {
+  align-items: center;
+  display: grid;
+  gap: 24px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+}
+
+.energy-node--service-heat .energy-node__body > div > div:nth-child(2) > .vc_row:is(:nth-child(9), :nth-child(10)) .wpb_row > .wpb_wrapper > :empty {
+  display: none;
+}
+
+.energy-node--service-heat .energy-node__body > div > div:nth-child(2) > .vc_row:is(:nth-child(9), :nth-child(10)) h3 {
+  color: inherit;
+  font: 700 46px/54px "Outfit", sans-serif;
+  margin: 0 0 15px;
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+}
+
+.energy-node--service-heat .energy-node__body > div > div:nth-child(2) > .vc_row:is(:nth-child(9), :nth-child(10)) ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.energy-node--service-heat .energy-node__body > div > div:nth-child(2) > .vc_row:is(:nth-child(9), :nth-child(10)) li {
+  margin-bottom: 12px;
+  padding-left: 20px;
+  position: relative;
+}
+
+.energy-node--service-heat .energy-node__body > div > div:nth-child(2) > .vc_row:is(:nth-child(9), :nth-child(10)) li::before {
+  color: var(--service-color);
+  content: "\2022";
+  left: 0;
+  position: absolute;
+}
+
+.energy-node--service-heat .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(9) .wpb_row .wpb_row > .wpb_wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
+
+.energy-node--service-heat .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(9) .wpb_row .wpb_row .wpb_column:has(h3),
+.energy-node--service-heat .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(9) .wpb_row .wpb_row .wpb_column:last-child {
+  flex: 0 0 100%;
+}
+
+.energy-node--service-heat .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(9) p img {
+  max-height: 20px;
+  width: auto;
+}
+
+.energy-node--service-heat .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(9) a {
+  color: #fff;
+}
+
+.energy-node--service-heat .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(10) {
+  background: #fff;
+  margin: 150px 0 55px;
+  padding: 50px;
+}
+
+.energy-node--service-heat .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(10) h3 {
+  color: #161922;
+  font-size: 40px;
+  line-height: 40px;
+}
+
+.energy-node--service-heat .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(10) .wpb_row .wpb_row > .wpb_wrapper {
+  display: block;
+}
+
+.energy-node--service-heat .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(10) .wpb_column:has(.wpb_single_image) {
+  margin-bottom: 60px;
+}
+
+@media (min-width: 768px) and (max-width: 1399px) {
+  .energy-node--service-heat .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(10) > .wpb_wrapper > .wpb_row > .wpb_wrapper {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .energy-node--service-heat .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) {
+    padding: 30px 13px 60px;
+  }
+
+  .energy-node--service-heat .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) > .wpb_wrapper > .wpb_row:nth-child(2) > .wpb_wrapper,
+  .energy-node--service-heat .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(7) > .wpb_wrapper,
+  .energy-node--service-heat .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(9) > .wpb_wrapper > .wpb_row > .wpb_wrapper,
+  .energy-node--service-heat .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(10) .wpb_row > .wpb_wrapper {
+    display: block;
+  }
+
+  .energy-node--service-heat .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) > .wpb_wrapper > .wpb_row:nth-child(2) .wpb_row {
+    margin: 0 20px 30px 0;
+    padding: 40px 40px 0;
+  }
+
+  .energy-node--service-heat .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) > .wpb_wrapper > .wpb_row:first-child {
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .energy-node--service-heat .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) p {
+    font-size: 13px;
+  }
+
+  .energy-node--service-heat .energy-node__body > div > div:nth-child(2) > .vc_row:is(:nth-child(5), :nth-child(6)) h2 {
+    font-size: 22px;
+    line-height: 38px;
+  }
+
+  .energy-node--service-heat .energy-node__body > div > div:nth-child(2) > .vc_row:is(:nth-child(5), :nth-child(6)) h2 strong {
+    font-size: 33px;
+    line-height: 49.5px;
+  }
+
+  .energy-node--service-heat .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) > .wpb_wrapper > .wpb_row:nth-child(2) h3 {
+    font-size: 30px;
+    line-height: 24px;
+  }
+
+  .energy-node--service-heat .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) > .wpb_wrapper > .wpb_row:nth-child(2) h3 strong {
+    font-size: 20px;
+  }
+
+  .energy-node--service-heat .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(6) {
+    padding-top: 30px;
+  }
+
+  .energy-node--service-heat .energy-node__body > div > div:nth-child(2) > .vc_row:is(:nth-child(9), :nth-child(10)) h3 {
+    font-size: 26px;
+    line-height: 32px;
+  }
+
+  .energy-node--service-heat .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(10) {
+    padding: 30px;
+  }
+}
+
+:is(.energy-node--service-ventilation, .energy-node--service-smart-home) .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(4) {
+  margin-bottom: 60px;
+}
+
+:is(.energy-node--service-ventilation, .energy-node--service-smart-home) .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) > .wpb_wrapper {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+:is(.energy-node--service-ventilation, .energy-node--service-smart-home) .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) > .wpb_wrapper > .wpb_row {
+  min-height: 200px;
+}
+
+:is(.energy-node--service-ventilation, .energy-node--service-smart-home) .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) > .wpb_wrapper > .wpb_row:last-child {
+  align-content: center;
+  background: #fff;
+  padding: 20px 10%;
+}
+
+:is(.energy-node--service-ventilation, .energy-node--service-smart-home) .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) h3 {
+  color: #161922;
+  font: 700 30px/40px "Outfit", sans-serif;
+  margin: 0 0 15px;
+}
+
+:is(.energy-node--service-ventilation, .energy-node--service-smart-home) .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) p {
+  line-height: 27.24px;
+  margin: 0;
+}
+
+.energy-node--service-ventilation .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) {
+  margin: 100px 0 120px;
+  position: relative;
+}
+
+.energy-node--service-ventilation .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5)::after {
+  background: url("../images/ventilation-check.svg") center / contain no-repeat;
+  content: "";
+  height: 67px;
+  left: 50%;
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 67px;
+  z-index: 1;
+}
+
+.energy-node--service-ventilation .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) > .wpb_wrapper > .wpb_row:last-child {
+  padding: 0 27px 0 67px;
+}
+
+.energy-node--service-ventilation .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) .icon-center {
+  max-width: 506px;
+}
+
+.energy-node--service-ventilation .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) h3 {
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.energy-node--service-ventilation .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) h3 strong {
+  font-size: 40px;
+}
+
+.energy-node--service-ventilation .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) p {
+  margin-bottom: 15px;
+}
+
+.energy-node--service-smart-home .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) {
+  margin: 100px 0 120px;
+  position: relative;
+}
+
+.energy-node--service-smart-home .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5)::after {
+  background: url("../images/collaboration.svg") center / contain no-repeat;
+  content: "";
+  height: 67px;
+  left: 50%;
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 67px;
+  z-index: 1;
+}
+
+.energy-node--service-smart-home .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) > .wpb_wrapper > .wpb_row:first-child > img.rev-slidebg {
+  object-position: left top;
+}
+
+.energy-node--service-smart-home .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) h3 {
+  text-transform: uppercase;
+}
+
+.energy-node--service-ventilation .energy-node__body .vc_row:has(h1) a.button {
+  background: transparent;
+  border: 2px solid #fff;
+  border-radius: 0;
+  color: #fff;
+  font: 700 18px/21.6px "Outfit", sans-serif;
+  padding: 12px 20px;
+}
+
+.energy-node--service-ventilation .energy-node__body .vc_row:has(h1) h1 span {
+  font-weight: 300;
+}
+
+.energy-node--service-ventilation .energy-node__body .vc_row:has(h1) .wpb_column:has(h1) {
+  padding-bottom: 40px;
+}
+
+.energy-node--service-ventilation .energy-node__body .vc_row:has(h1) .wpb_column:has(a.button) {
+  margin-bottom: 20px;
+}
+
+.energy-node--service-ventilation .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(6) > .wpb_wrapper {
+  align-items: center;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+}
+
+.energy-node--service-ventilation .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(6) h3 {
+  color: #161922;
+  font: 700 40px/40px "Outfit", sans-serif;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.energy-node--service-ventilation .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(6) img {
+  display: block;
+  width: 100%;
+}
+
+:is(.energy-node--service-ventilation .vc_row:nth-child(7), .energy-node--service-smart-home .vc_row:nth-child(6)) {
+  color: #fff;
+  margin-left: calc(50% - 50vw);
+  padding: 80px max(12px, calc((100vw - var(--energy-content-width)) / 2)) 120px;
+  width: 100vw;
+}
+
+:is(.energy-node--service-ventilation .vc_row:nth-child(7), .energy-node--service-smart-home .vc_row:nth-child(6)) > .wpb_wrapper > .wpb_row:first-child {
+  padding: 0 12px 40px;
+  text-align: center;
+}
+
+:is(.energy-node--service-ventilation .vc_row:nth-child(7), .energy-node--service-smart-home .vc_row:nth-child(6)) h2 {
+  color: #fff;
+  font: 400 40px/50px "Outfit", sans-serif;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+:is(.energy-node--service-ventilation .vc_row:nth-child(7), .energy-node--service-smart-home .vc_row:nth-child(6)) h2 strong {
+  font: 700 60px/90px "Outfit", sans-serif;
+}
+
+:is(.energy-node--service-ventilation .vc_row:nth-child(7), .energy-node--service-smart-home .vc_row:nth-child(6)) > .wpb_wrapper > .wpb_row:first-child h3 {
+  margin: 40px 0 30px;
+}
+
+.energy-node--service-ventilation .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(7) > .wpb_wrapper > .wpb_row:first-child h3 img {
+  content: url("../images/ventilation-wind.svg");
+}
+
+:is(.energy-node--service-ventilation .vc_row:nth-child(7), .energy-node--service-smart-home .vc_row:nth-child(6)) p {
+  line-height: 27.24px;
+  margin: 0 0 15px;
+}
+
+:is(.energy-node--service-ventilation .vc_row:nth-child(7), .energy-node--service-smart-home .vc_row:nth-child(6)) > .wpb_wrapper > .wpb_row:nth-child(2) > .wpb_wrapper {
+  display: grid;
+  gap: 30px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.energy-node--service-smart-home .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(6) > .wpb_wrapper > .wpb_row:nth-child(2) > .wpb_wrapper {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.energy-node--service-smart-home .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(6) > .wpb_wrapper > .wpb_row:nth-child(2) > .wpb_wrapper > .wpb_row,
+.energy-node--service-smart-home .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(6) > .wpb_wrapper > .wpb_row:nth-child(2) > .wpb_wrapper > .wpb_row > .wpb_wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.energy-node--service-smart-home .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(6) > .wpb_wrapper > .wpb_row:nth-child(2) > .wpb_wrapper > .wpb_row > .wpb_wrapper {
+  flex: 1;
+}
+
+.energy-node--service-smart-home .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(6) > .wpb_wrapper > .wpb_row:nth-child(2) > .wpb_wrapper > .wpb_row > .wpb_wrapper > .wpb_column:nth-of-type(3) {
+  margin-top: auto;
+}
+
+.energy-node--service-smart-home .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(6) > .wpb_wrapper > .wpb_row:nth-child(2) > .wpb_wrapper > .wpb_row > .wpb_wrapper > .wpb_column:last-child .wpb_single_image {
+  margin: 30px 0 0;
+}
+
+.energy-node--service-smart-home .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(6) > .wpb_wrapper > .wpb_row:nth-child(2) > .wpb_wrapper > .wpb_row > .wpb_wrapper > .wpb_column:last-child img {
+  display: block;
+  width: 100%;
+}
+
+:is(.energy-node--service-ventilation .vc_row:nth-child(7), .energy-node--service-smart-home .vc_row:nth-child(6)) > .wpb_wrapper > .wpb_row:nth-child(2) > .wpb_wrapper > :empty {
+  display: none;
+}
+
+:is(.energy-node--service-ventilation .vc_row:nth-child(7), .energy-node--service-smart-home .vc_row:nth-child(6)) > .wpb_wrapper > .wpb_row:nth-child(2) .wpb_row {
+  background: #fff;
+  color: #626262;
+  padding: 50px 40px 0;
+}
+
+:is(.energy-node--service-ventilation .vc_row:nth-child(7), .energy-node--service-smart-home .vc_row:nth-child(6)) > .wpb_wrapper > .wpb_row:nth-child(2) h3 {
+  color: #161922;
+  font: 400 40px/40px "Outfit", sans-serif;
+  margin: 0 0 15px;
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+}
+
+.energy-node--service-ventilation .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(7) .wpb_row:nth-child(2) h3 img {
+  max-height: 70px;
+  width: auto;
+}
+
+.energy-node--service-ventilation .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(7) > .wpb_wrapper > .wpb_row:nth-child(2) > .wpb_wrapper > .wpb_row,
+.energy-node--service-ventilation .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(7) > .wpb_wrapper > .wpb_row:nth-child(2) > .wpb_wrapper > .wpb_row > .wpb_wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.energy-node--service-ventilation .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(7) > .wpb_wrapper > .wpb_row:nth-child(2) > .wpb_wrapper > .wpb_row > .wpb_wrapper {
+  flex: 1;
+}
+
+.energy-node--service-ventilation .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(7) > .wpb_wrapper > .wpb_row:nth-child(2) > .wpb_wrapper > .wpb_row > .wpb_wrapper > .wpb_column:last-child {
+  margin-top: auto;
+  padding-top: 30px;
+}
+
+.energy-node--service-ventilation .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(7) .wpb_single_image img {
+  display: block;
+  margin: auto;
+  max-width: 100%;
+  width: 100%;
+}
+
+.energy-node--service-smart-home .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(6) .wpb_single_image {
+  margin: 30px 0;
+  text-align: center;
+}
+
+.energy-node--service-smart-home .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(6) .wpb_single_image img {
+  max-width: 100%;
+}
+
+.energy-node--service-smart-home .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(6) .wpb_row:nth-child(2) .wpb_column:nth-of-type(3) img {
+  max-height: 485px;
+  width: auto;
+}
+
+.energy-node--service-ventilation .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(2) img {
+  max-height: 80px;
+  width: auto;
+}
+
+.energy-node--service-smart-home .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(7) {
+  background: #fff;
+  margin-left: calc(50% - 50vw);
+  padding: 90px max(12px, calc((100vw - var(--energy-content-width)) / 2)) 60px;
+  width: 100vw;
+}
+
+.energy-node--service-smart-home .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(7) h2,
+.energy-node--service-ventilation .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(8) h2 {
+  color: #161922;
+  font: 700 60px/90px "Outfit", sans-serif;
+  margin: 0 0 40px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.energy-node--service-smart-home .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(7) .wpb_row:last-child > .wpb_wrapper {
+  align-items: center;
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  text-align: center;
+}
+
+.energy-node--service-smart-home .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(7) .wpb_wrapper > :empty {
+  display: none;
+}
+
+.energy-node--service-ventilation .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(8) {
+  margin-left: calc(50% - 50vw);
+  padding: 80px 12px 70px;
+  width: 100vw;
+}
+
+.energy-node--service-ventilation .energy-node__body .study-gallery__slides figure img {
+  aspect-ratio: 22 / 14.5;
+  height: auto;
+  object-fit: cover;
+}
+
+:is(.energy-node--service-ventilation .vc_row:nth-child(9), .energy-node--service-smart-home .vc_row:nth-child(8)) {
+  margin-left: calc(50% - 50vw);
+  padding: 70px max(12px, calc((100vw - var(--energy-content-width)) / 2 + 12px)) 0;
+  width: 100vw;
+}
+
+.energy-node--service-smart-home .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(8) {
+  overflow: visible;
+  padding-top: 120px;
+}
+
+.energy-node--service-smart-home .energy-node__body {
+  padding-bottom: 120px;
+}
+
+.energy-node--service-smart-home .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(8) > .wpb_wrapper {
+  padding-top: 10px;
+}
+
+.energy-node--service-smart-home .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(8) .wpb_row .wpb_row {
+  padding-bottom: 50px;
+}
+
+.energy-node--service-smart-home .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(8) .wpb_row .wpb_row .wpb_column:last-child {
+  margin-top: 10px;
+}
+
+.energy-node--service-smart-home .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(8) > .wpb_wrapper > .wpb_row > .wpb_wrapper > .wpb_column:has(.wpb_single_image) {
+  height: 0;
+}
+
+.energy-node--service-smart-home .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(8) p {
+  font-size: 18px;
+}
+
+:is(.energy-node--service-ventilation .vc_row:nth-child(9), .energy-node--service-smart-home .vc_row:nth-child(8)) > .wpb_wrapper > .wpb_row > .wpb_wrapper {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: 2fr 3fr;
+}
+
+:is(.energy-node--service-ventilation .vc_row:nth-child(9), .energy-node--service-smart-home .vc_row:nth-child(8)) .wpb_wrapper > :empty {
+  display: none;
+}
+
+:is(.energy-node--service-ventilation .vc_row:nth-child(9), .energy-node--service-smart-home .vc_row:nth-child(8)) .wpb_row .wpb_row > .wpb_wrapper {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+:is(.energy-node--service-ventilation .vc_row:nth-child(9), .energy-node--service-smart-home .vc_row:nth-child(8)) .wpb_row .wpb_row .wpb_column:is(:has(h3), :last-of-type) {
+  width: 100%;
+}
+
+:is(.energy-node--service-ventilation .vc_row:nth-child(9), .energy-node--service-smart-home .vc_row:nth-child(8)) h3 {
+  color: #fff;
+  font: 700 40px/55px "Outfit", sans-serif;
+  margin: 0 0 15px;
+  text-transform: uppercase;
+}
+
+:is(.energy-node--service-ventilation .vc_row:nth-child(9), .energy-node--service-smart-home .vc_row:nth-child(8)) h3:nth-child(2) {
+  margin-bottom: 54px;
+}
+
+:is(.energy-node--service-ventilation .vc_row:nth-child(9), .energy-node--service-smart-home .vc_row:nth-child(8)) p {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  margin: 0 20px 15px 0;
+}
+
+:is(.energy-node--service-ventilation .vc_row:nth-child(9), .energy-node--service-smart-home .vc_row:nth-child(8)) p img {
+  max-height: 20px;
+  width: auto;
+}
+
+:is(.energy-node--service-ventilation .vc_row:nth-child(9), .energy-node--service-smart-home .vc_row:nth-child(8)) a {
+  color: #fff;
+  text-decoration: none;
+}
+
+:is(.energy-node--service-ventilation .vc_row:nth-child(9), .energy-node--service-smart-home .vc_row:nth-child(8)) a.button {
+  background: transparent;
+  border: 2px solid #fff;
+  border-radius: 0;
+  font: 700 18px/21.6px "Outfit", sans-serif;
+  padding: 12px 20px;
+}
+
+@media (width > 767px) and (width < 768px) {
+  :is(.energy-node--service-ventilation, .energy-node--service-smart-home) {
+    --energy-content-width: calc(100vw - 50px);
+  }
+}
+
+@media (width > 767px) and (width < 960px) {
+  .energy-node--service-ventilation .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) {
+    margin: 50px 0 70px;
+  }
+
+  .energy-node--service-ventilation .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) h3 {
+    font-size: 26px;
+    line-height: 34px;
+  }
+
+  .energy-node--service-ventilation .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) h3 strong {
+    font-size: 30px;
+  }
+
+  .energy-node--service-ventilation .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) p {
+    font-size: 17px;
+  }
+
+  .energy-node--service-ventilation .energy-node__body .vc_row:has(h1) {
+    min-height: 695px;
+  }
+
+  .energy-node--service-ventilation .energy-node__body .vc_row:has(h1) h1 {
+    font-size: 51px;
+    line-height: 65px;
+  }
+
+  .energy-node--service-ventilation .energy-node__body .vc_row:has(h1) p {
+    font-size: 17px;
+    line-height: 27.24px;
+  }
+
+  .energy-node--service-smart-home .energy-node__body {
+    padding-bottom: 4rem;
+  }
+
+  .energy-node--service-smart-home .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(8) {
+    padding-top: 40px;
+  }
+
+  .energy-node--service-smart-home .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(8) > .wpb_wrapper > .wpb_row > .wpb_wrapper {
+    display: block;
+  }
+
+  .energy-node--service-smart-home .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(8) > .wpb_wrapper > .wpb_row > .wpb_wrapper > .wpb_column:has(.wpb_single_image) {
+    height: auto;
+    margin-top: 30px;
+  }
+
+  .energy-node--service-smart-home .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(8) h3 {
+    font-size: 26px;
+    line-height: 44.2px;
+  }
+}
+
+@media (max-width: 767px) {
+  .energy-node--service-ventilation .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) {
+    margin: 40px 0 50px;
+  }
+
+  .energy-node--service-ventilation .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5)::after {
+    top: 200px;
+  }
+
+  .energy-node--service-ventilation .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) > .wpb_wrapper > .wpb_row:last-child {
+    padding: 0 15px 0 55px;
+  }
+
+  .energy-node--service-smart-home .energy-node__body {
+    padding-bottom: 4rem;
+  }
+
+  .energy-node--service-smart-home .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(8) {
+    padding-top: 40px;
+  }
+
+  .energy-node--service-smart-home .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(8) > .wpb_wrapper > .wpb_row > .wpb_wrapper > .wpb_column:has(.wpb_single_image) {
+    height: auto;
+  }
+
+  .energy-node--service-smart-home .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(8) p {
+    font-size: 13px;
+  }
+
+  .energy-node--service-smart-home .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) {
+    margin: 40px 0 50px;
+  }
+
+  .energy-node--service-smart-home .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5)::after {
+    top: 200px;
+  }
+
+  :is(.energy-node--service-ventilation, .energy-node--service-smart-home) .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) > .wpb_wrapper,
+  .energy-node--service-ventilation .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(6) > .wpb_wrapper,
+  :is(.energy-node--service-ventilation .vc_row:nth-child(7), .energy-node--service-smart-home .vc_row:nth-child(6)) > .wpb_wrapper > .wpb_row:nth-child(2) > .wpb_wrapper,
+  :is(.energy-node--service-ventilation .vc_row:nth-child(9), .energy-node--service-smart-home .vc_row:nth-child(8)) > .wpb_wrapper > .wpb_row > .wpb_wrapper {
+    display: block;
+  }
+
+  :is(.energy-node--service-ventilation, .energy-node--service-smart-home) .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) h3 {
+    font-size: 22px;
+    line-height: 30px;
+  }
+
+  :is(.energy-node--service-ventilation, .energy-node--service-smart-home) .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) p {
+    font-size: 13px;
+  }
+
+  .energy-node--service-ventilation .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) h3 {
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  .energy-node--service-ventilation .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(5) h3 strong {
+    font-size: 20px;
+  }
+
+  .energy-node--service-ventilation .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(6) h3 {
+    font-size: 24px;
+    line-height: 30px;
+    padding: 30px 0;
+  }
+
+  :is(.energy-node--service-ventilation .vc_row:nth-child(7), .energy-node--service-smart-home .vc_row:nth-child(6)) {
+    padding: 50px 13px 60px;
+  }
+
+  :is(.energy-node--service-ventilation .vc_row:nth-child(7), .energy-node--service-smart-home .vc_row:nth-child(6)) h2 {
+    font-size: 22px;
+    line-height: 38px;
+  }
+
+  :is(.energy-node--service-ventilation .vc_row:nth-child(7), .energy-node--service-smart-home .vc_row:nth-child(6)) h2 strong {
+    font-size: 33px;
+    line-height: 49.5px;
+  }
+
+  :is(.energy-node--service-ventilation .vc_row:nth-child(7), .energy-node--service-smart-home .vc_row:nth-child(6)) > .wpb_wrapper > .wpb_row:nth-child(2) .wpb_row {
+    margin-bottom: 20px;
+    padding: 30px 25px 0;
+  }
+
+  :is(.energy-node--service-ventilation .vc_row:nth-child(7), .energy-node--service-smart-home .vc_row:nth-child(6)) > .wpb_wrapper > .wpb_row:nth-child(2) h3 {
+    font-size: 27px;
+    line-height: 32px;
+  }
+
+  .energy-node--service-smart-home .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(7) {
+    padding: 50px 13px;
+  }
+
+  .energy-node--service-smart-home .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(7) .wpb_row:last-child > .wpb_wrapper {
+    display: block;
+  }
+
+  .energy-node--service-smart-home .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(7) .wpb_column {
+    margin-bottom: 20px;
+  }
+
+  .energy-node--service-smart-home .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(6) .wpb_row:nth-child(2) .wpb_column:nth-of-type(3) img {
+    max-height: 300px;
+  }
+
+  .energy-node--service-ventilation .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(2) .wpb_row > .wpb_wrapper {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .energy-node--service-ventilation .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(2) .wpb_column {
+    flex: 0 1 auto;
+    padding: 10px;
+  }
+
+  .energy-node--service-ventilation .energy-node__body .vc_row:has(h1) {
+    padding-bottom: 70px;
+  }
+
+  .energy-node--service-ventilation .energy-node__body .vc_row:has(h1) h1 {
+    line-height: 46px;
+  }
+
+  .energy-node--service-ventilation .energy-node__body .vc_row:has(h1) h1 span {
+    font-size: 24px;
+    line-height: 28.8px;
+  }
+
+  .energy-node--service-ventilation .energy-node__body .vc_row:has(h1) .wpb_column:has(h1) {
+    padding-bottom: 20px;
+  }
+
+  .energy-node--service-ventilation .energy-node__body .vc_row:has(h1) p {
+    font-size: 13px;
+    line-height: 27.24px;
+  }
+
+  .energy-node--service-smart-home .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(7) h2,
+  .energy-node--service-ventilation .energy-node__body > div > div:nth-child(2) > .vc_row:nth-child(8) h2 {
+    font-size: 33px;
+    line-height: 49.5px;
+  }
+
+  :is(.energy-node--service-ventilation .vc_row:nth-child(9), .energy-node--service-smart-home .vc_row:nth-child(8)) {
+    padding: 50px 13px 40px;
+    text-align: center;
+  }
+
+  :is(.energy-node--service-ventilation .vc_row:nth-child(9), .energy-node--service-smart-home .vc_row:nth-child(8)) .wpb_row .wpb_row > .wpb_wrapper {
+    justify-content: center;
+  }
+
+  :is(.energy-node--service-ventilation .vc_row:nth-child(9), .energy-node--service-smart-home .vc_row:nth-child(8)) h3 {
+    font-size: 22px;
+    line-height: 30px;
+  }
+
+  :is(.energy-node--service-ventilation .vc_row:nth-child(9), .energy-node--service-smart-home .vc_row:nth-child(8)) h3:nth-child(2) {
+    margin-bottom: 35px;
+  }
+
+  :is(.energy-node--service-ventilation .vc_row:nth-child(9), .energy-node--service-smart-home .vc_row:nth-child(8)) .wpb_single_image {
+    margin-top: 60px;
   }
 }

@@ -6,6 +6,8 @@ global:
       css/blog.css: {}
       css/contact.css: {}
   js:
+    js/navigation.js: {}
+    js/service-icons.js: {}
     js/study-gallery.js: {}
   dependencies:
     - core/drupal
