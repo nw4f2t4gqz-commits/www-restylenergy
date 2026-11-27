@@ -55,6 +55,50 @@ Všechna lokální hesla jsou určena pouze pro vývoj. Skutečné přihlašovac
 neukládejte do repozitáře. Produkční nasazení, SMTP, síťová omezení administrace
 a sdílený MariaDB server vyžadují samostatnou konfiguraci a ověření.
 
+## Server: sestavení a spuštění
+
+Serverový Compose používá existující MariaDB server, samostatnou databázi a
+uživatele pro Energy. Nevytváří databázový kontejner ani Mailpit. Přihlašovací
+údaje ukládejte pouze do souboru `.env.server` na serveru, nikdy do Gitu.
+
+```sh
+cp -n .env.server.example .env.server
+# Vyplňte DB_HOST, DB_PORT, DB_NAME, DB_USER a DB_PASSWORD.
+docker compose --env-file .env.server -f compose.server.yaml config --quiet
+docker compose --env-file .env.server -f compose.server.yaml up -d --build
+docker compose --env-file .env.server -f compose.server.yaml ps
+```
+
+Web je dostupný na `127.0.0.1:5011`. Ve výchozím nastavení je port přístupný
+jen ze serveru, aby nebyla nová instalace Drupalu veřejná. Po dokončení
+instalace a zabezpečení lze pro přístup ze sítě nastavit `ENERGY_SITE_BIND`
+na příslušnou adresu serveru a omezit přístup firewallem nebo použít reverzní
+proxy s HTTPS. Pro důvěryhodnou proxy, která přepisuje hlavičku
+`X-Forwarded-Proto`, nastavte její IP v `ENERGY_REVERSE_PROXY_ADDRESS`.
+Výchozí port lze změnit pomocí `ENERGY_SITE_PORT`.
+
+Image obsahuje aplikaci, importní skripty a veřejný snapshot; neobsahuje
+databázi ani redakčně nahrané soubory. Pro novou **prázdnou** databázi
+nejprve nainstalujte Drupal:
+
+```sh
+docker compose --env-file .env.server -f compose.server.yaml exec drupal \
+  vendor/bin/drush site:install standard -y --site-name="Restyl Energy"
+```
+
+Uložte si administrátorské heslo z výstupu instalace. Poté proveďte
+konfigurační a importní kroky uvedené níže (u příkazů použijte
+`docker compose --env-file .env.server -f compose.server.yaml` místo
+`docker compose`). Instalaci nespouštějte nad existující databází. Pro přesný
+přenos stávajícího webu místo nového importu přeneste zálohu databáze a oba volumes
+`drupal_files` a `drupal_private`; privátní volume obsahuje také hash salt.
+Databázi a oba volumes pravidelně zálohujte společně.
+
+SMTP zatím není nakonfigurováno: kontaktní formulář ani systémové e-maily
+nejsou připravené k produkčnímu použití. Před zveřejněním nastavte a ověřte
+SMTP, odesílatele a doručení. Současný Apache navíc vrací `noindex, nofollow`;
+produkční nasazení a indexaci je nutné samostatně připravit.
+
 ## Obsah a implementace
 
 Veřejný web se inventarizuje podle sitemap, interních odkazů a dodaných podkladů.

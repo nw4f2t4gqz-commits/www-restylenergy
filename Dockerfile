@@ -27,6 +27,8 @@ RUN apt-get update \
 
 WORKDIR /var/www/html
 COPY --from=drupal-build --chown=www-data:www-data /app/ /var/www/html/
+COPY --chown=www-data:www-data content/ /var/www/html/content/
+COPY --chown=www-data:www-data scripts/ /var/www/html/scripts/
 COPY docker/apache-vhost.conf /etc/apache2/sites-available/000-default.conf
 COPY docker/php.ini /usr/local/etc/php/conf.d/zz-drupal.ini
 COPY docker/settings.php /var/www/html/web/sites/default/settings.php

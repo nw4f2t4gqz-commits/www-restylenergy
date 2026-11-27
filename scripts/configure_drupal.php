@@ -76,22 +76,6 @@ if (!FieldStorageConfig::loadByName('node', 'field_article_image')) {
   ])->save();
 }
 
-if (!FieldConfig::loadByName('node', 'article', 'field_article_image')) {
-  FieldConfig::create([
-    'field_name' => 'field_article_image',
-    'entity_type' => 'node',
-    'bundle' => 'article',
-    'label' => 'Náhledový obrázek',
-    'description' => 'Obrázek zobrazený ve výpisu článků.',
-    'settings' => [
-      'file_extensions' => 'png jpg jpeg webp gif',
-      'file_directory' => 'articles',
-      'alt_field' => TRUE,
-      'alt_field_required' => TRUE,
-    ],
-  ])->save();
-}
-
 foreach ($types as $machine_name => $definition) {
   if (!NodeType::load($machine_name)) {
     NodeType::create([
@@ -119,6 +103,22 @@ foreach ($types as $machine_name => $definition) {
   }
 
   if ($machine_name === 'article') {
+    if (!FieldConfig::loadByName('node', 'article', 'field_article_image')) {
+      FieldConfig::create([
+        'field_name' => 'field_article_image',
+        'entity_type' => 'node',
+        'bundle' => 'article',
+        'label' => 'Náhledový obrázek',
+        'description' => 'Obrázek zobrazený ve výpisu článků.',
+        'settings' => [
+          'file_extensions' => 'png jpg jpeg webp gif',
+          'file_directory' => 'articles',
+          'alt_field' => TRUE,
+          'alt_field_required' => TRUE,
+        ],
+      ])->save();
+    }
+
     $body_field = FieldConfig::loadByName('node', 'article', 'body');
     $body_field->setSetting('display_summary', TRUE);
     $body_field->save();

@@ -1,6 +1,8 @@
 .env
+.env.*
 .git
 .DS_Store
+**/.smbdelete*
 backups/
 data/
 vendor/
