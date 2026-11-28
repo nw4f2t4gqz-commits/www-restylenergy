@@ -4,11 +4,13 @@ global:
       css/style.css: {}
       css/services.css: {}
       css/blog.css: {}
+      css/article.css: {}
       css/contact.css: {}
   js:
     js/navigation.js: {}
     js/service-icons.js: {}
     js/study-gallery.js: {}
+    js/article.js: {}
   dependencies:
     - core/drupal
     - core/once

@@ -87,6 +87,19 @@ docker compose --env-file .env.server -f compose.server.yaml -f compose.synology
 docker compose --env-file .env.server -f compose.server.yaml -f compose.synology.yaml up -d --build
 ```
 
+Pro nasazení předem sestaveného obrazu použijte navíc `-f compose.ghcr.yaml`
+a obraz nejprve stáhněte z GHCR nebo nahrajte pomocí `docker load`. Soukromý
+obraz vyžaduje při přímém stažení přihlášení k GHCR. Stávající databáze a
+volumes se při výměně obrazu nemažou:
+
+```sh
+docker compose --env-file .env.server -f compose.server.yaml -f compose.synology.yaml -f compose.ghcr.yaml up -d --no-deps --no-build drupal
+docker compose --env-file .env.server -f compose.server.yaml -f compose.synology.yaml -f compose.ghcr.yaml exec -u www-data drupal vendor/bin/drush cache:rebuild
+```
+
+Při dalších příkazech Compose pro tuto instalaci používejte stejné tři soubory,
+aby se znovu nepoužil původní lokálně sestavovaný obraz.
+
 Síť musí na Synology existovat. Databázi a samostatného uživatele Energy je
 nutné založit v MariaDB před instalací Drupalu; nedávejte do `.env.server`
 přihlašovací údaje jiné aplikace ani ho neukládejte do Gitu.

@@ -58,7 +58,7 @@
   text-decoration: none;
 }
 
-.energy-node--blog .energy-article__categories {
+:is(.energy-node--blog .energy-article__categories, .path-frontpage .vc_row:nth-child(8) .wpb_single_image + .wpb_wrapper ul, .energy-node--article .energy-node__body div:has(> a[href^="/category/"])) {
   display: flex;
   flex-wrap: wrap;
   gap: 0 5px;
@@ -67,24 +67,25 @@
   padding: 0;
 }
 
-.energy-article__categories li {
+:is(.energy-article__categories, .path-frontpage .vc_row:nth-child(8) .wpb_single_image + .wpb_wrapper ul) li {
   min-height: 29.625px;
 }
 
-.energy-article__categories a {
+:is(.energy-article__categories, .path-frontpage .vc_row:nth-child(8) .wpb_single_image + .wpb_wrapper ul, .energy-node--article .energy-node__body div:has(> a[href^="/category/"])) a {
   background: #979797;
   color: #fff;
   display: block;
   font: 400 14px/27px "Open Sans", sans-serif;
   padding: 1px 5px;
+  text-decoration: none;
 }
 
-.energy-article__categories a[href^="/category/chytra-domacnost"] { background: #2e3332; }
-.energy-article__categories a[href^="/category/fotovoltaika"] { background: #ce8b2a; }
-.energy-article__categories a[href^="/category/rekuperace"] { background: #489cdb; }
-.energy-article__categories a[href^="/category/studie"] { background: #339951; }
-.energy-article__categories a[href^="/category/tepelna-cerpadla"] { background: #cf2127; }
-.energy-article__categories a[href^="/category/vse"] { background: transparent; color: #626262; }
+:is(.energy-article__categories, .path-frontpage .vc_row:nth-child(8) .wpb_single_image + .wpb_wrapper ul, .energy-node--article .energy-node__body div:has(> a[href^="/category/"])) a[href^="/category/chytra-domacnost"] { background: #2e3332; }
+:is(.energy-article__categories, .path-frontpage .vc_row:nth-child(8) .wpb_single_image + .wpb_wrapper ul, .energy-node--article .energy-node__body div:has(> a[href^="/category/"])) a[href^="/category/fotovoltaika"] { background: #ce8b2a; }
+:is(.energy-article__categories, .path-frontpage .vc_row:nth-child(8) .wpb_single_image + .wpb_wrapper ul, .energy-node--article .energy-node__body div:has(> a[href^="/category/"])) a[href^="/category/rekuperace"] { background: #489cdb; }
+:is(.energy-article__categories, .path-frontpage .vc_row:nth-child(8) .wpb_single_image + .wpb_wrapper ul, .energy-node--article .energy-node__body div:has(> a[href^="/category/"])) a[href^="/category/studie"] { background: #339951; }
+:is(.energy-article__categories, .path-frontpage .vc_row:nth-child(8) .wpb_single_image + .wpb_wrapper ul, .energy-node--article .energy-node__body div:has(> a[href^="/category/"])) a[href^="/category/tepelna-cerpadla"] { background: #cf2127; }
+:is(.energy-article__categories, .path-frontpage .vc_row:nth-child(8) .wpb_single_image + .wpb_wrapper ul, .energy-node--article .energy-node__body div:has(> a[href^="/category/"])) a[href^="/category/vse"] { background: transparent; color: #626262; }
 
 .energy-article__summary {
   font: 400 17px/23.8px "Open Sans", sans-serif;
@@ -135,11 +136,11 @@
     line-height: 19px;
   }
 
-  .energy-article__categories li {
+  :is(.energy-article__categories, .path-frontpage .vc_row:nth-child(8) .wpb_single_image + .wpb_wrapper ul) li {
     min-height: 22.625px;
   }
 
-  .energy-article__categories a {
+  :is(.energy-article__categories, .path-frontpage .vc_row:nth-child(8) .wpb_single_image + .wpb_wrapper ul, .energy-node--article .energy-node__body div:has(> a[href^="/category/"])) a {
     line-height: 20px;
   }
 
